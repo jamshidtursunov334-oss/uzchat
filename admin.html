@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Tanishuv & Chat</title>
+  <style>
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#080d18; color:#f8fafc; padding:20px; }
+    .wrap { max-width:720px; margin:0 auto; }
+    .card { background:#111a2e; border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px; margin-bottom:14px; }
+    input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:#090e1a; color:#fff; margin:6px 0 12px; box-sizing:border-box; }
+    button { padding:10px 15px; border:none; border-radius:10px; font-weight:700; cursor:pointer; background:#3b82f6; color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .val { font-size:20px; font-weight:800; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Admin Boshqaruv Paneli</h2>
+    <div id="loginBox" class="card">
+      <label>Login</label><input id="l" value="admin" />
+      <label>Parol</label><input id="p" type="password" placeholder="Parol" />
+      <button onclick="login()">Kirish</button>
+    </div>
+    <div id="panel" style="display:none;">
+      <div class="grid">
+        <div class="card"><div>Online</div><div id="onl" class="val">0</div></div>
+        <div class="card"><div>Foydalanuvchilar</div><div id="usr" class="val">0</div></div>
+        <div class="card"><div>Chatlar</div><div id="cht" class="val">0</div></div>
+        <div class="card"><div>Jami tushum</div><div id="rev" class="val">0 so‘m</div></div>
+      </div>
+      <div class="card">
+        <h3>Karta sozlamalari</h3>
+        <label>Karta raqami</label><input id="cn" />
+        <label>Karta egasi</label><input id="ch" />
+        <button onclick="saveSet()">Saqlash</button>
+      </div>
+      <div class="card"><h3>To‘lov skrinshotlari</h3><div id="pays"></div></div>
+    </div>
+  </div>
+  <script>
+    async function login() {
+      const r = await fetch('/api/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ login:document.getElementById('l').value, password:document.getElementById('p').value }) });
+      const d = await r.json();
+      if (!d.success) return alert('Noto‘g‘ri!');
+      document.getElementById('loginBox').style.display='none';
+      document.getElementById('panel').style.display='block';
+      load();
+    }
+    async function load() {
+      const r = await fetch('/api/admin/dashboard');
+      const d = await r.json();
+      document.getElementById('onl').textContent = d.onlineCount;
+      document.getElementById('usr').textContent = d.totalUsers;
+      document.getElementById('cht').textContent = d.totalChats;
+      document.getElementById('rev').textContent = Number(d.totalRevenue||0).toLocaleString('uz-UZ') + ' so‘m';
+      document.getElementById('cn').value = d.settings.cardNumber || '';
+      document.getElementById('ch').value = d.settings.cardHolder || '';
+      document.getElementById('pays').innerHTML = (d.payments||[]).map(p => `
+        <div style="border-top:1px solid rgba(255,255,255,0.1); padding:10px 0;">
+          <b>${p.userName}</b> — ${Number(p.amount).toLocaleString('uz-UZ')} so‘m (${p.status})<br/>
+          ${p.screenshot ? `<img src="${p.screenshot}" style="max-width:220px; border-radius:8px; margin:6px 0;"/><br/>` : ''}
+          ${p.status === 'pending' ? `<button onclick="act('${p.id}','approve')">Tasdiqlash</button> <button style="background:#ef4444;" onclick="act('${p.id}','reject')">Rad etish</button>` : ''}
+        </div>
+      `).join('') || 'To‘lovlar yo‘q';
+    }
+    async function saveSet() {
+      await fetch('/api/admin/settings', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ cardNumber:document.getElementById('cn').value, cardHolder:document.getElementById('ch').value }) });
+      alert('Saqlandi');
+    }
+    async function act(id, type) {
+      await fetch(`/api/admin/payments/${id}/${type}`, { method:'POST' });
+      load();
+    }
+  </script>
+</body>
+</html>

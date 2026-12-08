@@ -1,0 +1,16 @@
+{
+  "name": "uzchat-tanishuv-miniapp-v7",
+  "version": "7.0.0",
+  "description": "UzChat Tanishuv & Chat Telegram Mini App (v7)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.7.5"
+  }
+}
