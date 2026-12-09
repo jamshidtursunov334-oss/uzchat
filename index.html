@@ -37,7 +37,14 @@
       --modal-bg: #ffffff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       background:
         radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 38%),
@@ -88,7 +95,6 @@
     }
     .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 
-    /* Ixcham banner slider + rasm */
     .banner-viewport {
       position: relative; width: 100%; height: 154px; border-radius: 20px;
       overflow: hidden; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
@@ -101,9 +107,7 @@
       color: #fff; opacity: 0; transition: opacity 0.45s ease; pointer-events: none;
     }
     .banner-slide.active { opacity: 1; pointer-events: auto; }
-    .banner-bg-img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-    }
+    .banner-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .banner-scrim {
       position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(7, 11, 20, 0.18) 0%, rgba(7, 11, 20, 0.82) 100%);
@@ -137,10 +141,7 @@
       background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .map-cat-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-    }
+    .map-cat-btn.active { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; }
 
     .section-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
     .carousel-track { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -202,17 +203,172 @@
       color: var(--text); font-size: 14px; outline: none;
     }
 
-    .menu-tile {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 15px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);
-      margin-bottom: 10px; cursor: pointer;
+    /* Profil sahifasi — Oqibat uslubida (o'yinlarsiz) */
+    .prof-hero-card {
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
     }
-    .menu-tile-left { display: flex; align-items: center; gap: 12px; }
-    .menu-icon-box {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--accent);
+    .prof-cover {
+      height: 118px;
+      background: linear-gradient(135deg, #2563eb 0%, #60a5fa 55%, #93c5fd 100%);
+      position: relative;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
     }
+    html[data-theme="dark"] .prof-cover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 55%, #6366f1 100%);
+    }
+    .prof-quick-pills {
+      display: flex;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(10px);
+      padding: 5px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .prof-qbtn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .prof-qbtn:active { transform: scale(0.94); }
+
+    .prof-identity-body { padding: 0 16px 16px; position: relative; }
+    .prof-avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -44px;
+      margin-bottom: 10px;
+    }
+    .prof-avatar-frame {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #6366f1, #ec4899, #38bdf8);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    .prof-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #65a30d;
+      color: #fff;
+      font-size: 32px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid var(--modal-bg);
+    }
+    .prof-avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .prof-cam-badge {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--modal-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .prof-edit-pill {
+      padding: 9px 16px;
+      border-radius: 13px;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    html[data-theme="dark"] .prof-edit-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    .prof-bento {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .bento-blue {
+      border-radius: 22px;
+      padding: 15px;
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 124px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+    }
+    .bento-blue-top { display: flex; justify-content: space-between; align-items: center; }
+    .bento-icon-circle {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .bento-right-col { display: flex; flex-direction: column; gap: 10px; }
+    .bento-mini-card {
+      flex: 1; border-radius: 18px; padding: 12px 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .bento-mini-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+
+    .prof-photos-card {
+      border-radius: 22px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .prof-photos-row { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
+    .photo-add-slot {
+      width: 74px; height: 86px; border-radius: 16px;
+      border: 1.5px dashed var(--border); background: var(--surface-2); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0;
+    }
+    .photo-thumb-slot {
+      width: 74px; height: 86px; border-radius: 16px; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--border); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--muted);
+    }
+    .photo-thumb-slot img { width: 100%; height: 100%; object-fit: cover; }
 
     .full-submodal {
       display: none; position: fixed; inset: 0; z-index: 1600;
@@ -339,7 +495,6 @@
     .nav-btn i { font-size: 17px; }
     .nav-btn.active { color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent)); }
 
-    /* Overlay Sidebar: matnlar siqilmaydi, sidebar ortida qoladi */
     .admin-modal { display: none; position: fixed; inset: 0; z-index: 2500; background: var(--bg); overflow: hidden; flex-direction: column; }
     .admin-modal.open { display: flex; }
     .admin-body { flex: 1; position: relative; overflow: hidden; display: flex; }
@@ -455,91 +610,121 @@
     </div>
   </section>
 
-  <!-- 4. PROFIL SAHIFASI -->
+  <!-- 4. PROFIL SAHIFASI (Oqibat uslubida, o'yinlarsiz) -->
   <section id="page-profile" class="page">
-    <div class="top-bar">
-      <div class="brand" onclick="handleSecretAdminTap()">
-        <span id="profile-avatar-mini" class="avatar-img" style="width:34px; height:34px; font-size:14px; display:inline-flex; vertical-align:middle; margin-right:8px;">?</span>
-        <span data-i18n="navProfile">Profil</span>
+    <div class="top-bar" style="margin-bottom:10px;">
+      <div class="brand" onclick="handleSecretAdminTap()" style="display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-bars" style="font-size:15px; -webkit-text-fill-color: var(--primary);"></i>
+        <span>UZCHAT.UZ</span>
       </div>
-      <button id="hidden-admin-btn" class="btn btn-sm btn-ghost" style="display:none;" onclick="openAdminModal()">
-        <i class="fa-solid fa-shield-halved"></i> Admin Panel
-      </button>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="hidden-admin-btn" class="btn btn-sm btn-ghost" style="display:none;" onclick="openAdminModal()">
+          <i class="fa-solid fa-shield-halved"></i> Admin
+        </button>
+        <button class="icon-btn" style="width:36px; height:36px;" onclick="openSupportModal()" title="Adminga xabar">
+          <i class="fa-regular fa-envelope"></i>
+        </button>
+        <button class="icon-btn" style="width:36px; height:36px;" onclick="switchPage('chat')" title="Chatlar">
+          <i class="fa-regular fa-comment-dots"></i>
+        </button>
+      </div>
     </div>
 
-    <!-- 5 kunlik bepul obuna kartasi Profil sahifasida -->
-    <div class="card glass" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-      <div>
-        <div id="sub-status-title" style="font-weight:800; font-size:13px;">5 kunlik bepul obuna faol</div>
-        <div id="sub-status-desc" style="font-size:11px; color:var(--muted); margin-top:2px;">Barcha tanishuv va chat funksiyalari ochiq</div>
-      </div>
-      <button class="btn btn-sm" onclick="openPaymentModal()">Obuna</button>
-    </div>
-
-    <div class="menu-tile" onclick="openProfileEditorModal()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-regular fa-id-card"></i></div>
-        <div>
-          <div style="font-weight:800; font-size:14px;" data-i18n="menuProfile">Profil</div>
-          <div id="menu-profile-sub" style="font-size:12px; color:var(--muted);">Rasm, ism, yosh, jins, hobbi, sevimlilar</div>
+    <div class="prof-hero-card">
+      <div class="prof-cover">
+        <div class="prof-quick-pills">
+          <button class="prof-qbtn" onclick="openPaymentModal()" title="Obuna va To‘lov">
+            <i class="fa-solid fa-crown"></i>
+          </button>
+          <button class="prof-qbtn" onclick="openLangModal()" title="Tilni sozlash">
+            <i class="fa-solid fa-language"></i>
+          </button>
+          <button class="prof-qbtn" onclick="toggleColorMode()" title="Dark / Light rejim">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+          <button class="prof-qbtn" onclick="openProfileEditorModal()" title="Sozlamalar">
+            <i class="fa-solid fa-gear"></i>
+          </button>
         </div>
       </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
-    </div>
 
-    <div class="menu-tile" onclick="openFavoritesModal()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-solid fa-heart"></i></div>
-        <div>
-          <div style="font-weight:800; font-size:14px;">Sevimlilar</div>
-          <div style="font-size:12px; color:var(--muted);">Saqlangan profillar</div>
+      <div class="prof-identity-body">
+        <div class="prof-avatar-row">
+          <div class="prof-avatar-frame" onclick="document.getElementById('avatar-file').click()">
+            <div id="profile-avatar-mini" class="prof-avatar-inner">?</div>
+            <div class="prof-cam-badge"><i class="fa-solid fa-camera"></i></div>
+          </div>
+
+          <button class="prof-edit-pill" onclick="openProfileEditorModal()">
+            <i class="fa-solid fa-pen"></i> Tahrirlash
+          </button>
+        </div>
+
+        <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+          <span id="prof-display-name" style="font-size:20px; font-weight:900; letter-spacing:-0.3px;">Foydalanuvchi</span>
+          <span id="prof-display-age" style="font-size:18px; font-weight:700; color:var(--muted);">22</span>
+        </div>
+
+        <div id="menu-profile-sub" style="font-size:12px; color:var(--muted); margin-top:4px;">
+          Shahar • Hobbi va qiziqishlar
+        </div>
+
+        <div style="margin-top:12px; padding:9px 12px; border-radius:13px; background:var(--surface-2); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div>
+            <div id="sub-status-title" style="font-weight:800; font-size:12px; color:var(--green);">5 kunlik bepul obuna faol</div>
+            <div id="sub-status-desc" style="font-size:11px; color:var(--muted);">Barcha tanishuv va chat funksiyalari ochiq</div>
+          </div>
+          <button class="btn btn-sm" onclick="openPaymentModal()">Obuna</button>
         </div>
       </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
     </div>
 
-    <div class="menu-tile" onclick="openLangModal()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-solid fa-language"></i></div>
+    <div class="prof-bento">
+      <div class="bento-blue" onclick="openFavoritesModal()">
+        <div class="bento-blue-top">
+          <div class="bento-icon-circle"><i class="fa-solid fa-heart"></i></div>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px; opacity:0.85;"></i>
+        </div>
         <div>
-          <div style="font-weight:800; font-size:14px;" data-i18n="menuLang">Tilni sozlash</div>
-          <div id="current-lang-label" style="font-size:12px; color:var(--muted);">O‘zbekcha</div>
+          <div id="prof-fav-count" style="font-size:28px; font-weight:900; line-height:1.1;">0</div>
+          <div style="font-size:12px; font-weight:700; opacity:0.92; margin-top:2px;">Sevimlilar</div>
         </div>
       </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
+
+      <div class="bento-right-col">
+        <div class="bento-mini-card" onclick="openSupportModal()">
+          <div class="bento-mini-icon"><i class="fa-regular fa-envelope"></i></div>
+          <div>
+            <div style="font-weight:800; font-size:13px;" data-i18n="menuSupport">Adminga xabar</div>
+            <div style="font-size:11px; color:var(--muted);">Savol va murojaat</div>
+          </div>
+        </div>
+
+        <div class="bento-mini-card" onclick="openPaymentModal()">
+          <div class="bento-mini-icon" style="color:var(--accent); background:color-mix(in srgb, var(--accent) 15%, transparent);">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div>
+            <div style="font-weight:800; font-size:13px;" data-i18n="menuSub">Obuna va To‘lov</div>
+            <div style="font-size:11px; color:var(--muted);">Tarif va chek</div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="menu-tile" onclick="toggleColorMode()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-solid fa-circle-half-stroke"></i></div>
-        <div>
-          <div style="font-weight:800; font-size:14px;" data-i18n="menuTheme">Ekran rejimi (Dark / Light)</div>
-          <div id="current-theme-label" style="font-size:12px; color:var(--muted);">Dark rejim</div>
+    <div class="prof-photos-card">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:12px; font-weight:800; letter-spacing:0.4px; color:var(--muted);">RASMLAR</span>
+        <span onclick="openProfileEditorModal()" style="font-size:12px; font-weight:700; color:var(--primary); cursor:pointer;">Tahrirlash</span>
+      </div>
+      <div class="prof-photos-row">
+        <div class="photo-add-slot" onclick="document.getElementById('avatar-file').click()">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div id="prof-gallery-thumb" class="photo-thumb-slot">
+          <i class="fa-regular fa-image"></i>
         </div>
       </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
-    </div>
-
-    <div class="menu-tile" onclick="openSupportModal()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-regular fa-envelope"></i></div>
-        <div>
-          <div style="font-weight:800; font-size:14px;" data-i18n="menuSupport">Adminga xabar yuborish</div>
-          <div style="font-size:12px; color:var(--muted);">Savol yoki murojaat yuborish</div>
-        </div>
-      </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
-    </div>
-
-    <div class="menu-tile" onclick="openPaymentModal()">
-      <div class="menu-tile-left">
-        <div class="menu-icon-box"><i class="fa-solid fa-crown"></i></div>
-        <div>
-          <div style="font-weight:800; font-size:14px;" data-i18n="menuSub">Obuna va To‘lov</div>
-          <div style="font-size:12px; color:var(--muted);">Tarif tanlash va chek skrinshoti yuborish</div>
-        </div>
-      </div>
-      <i class="fa-solid fa-chevron-right" style="color:var(--muted);"></i>
     </div>
   </section>
 
@@ -604,1501 +789,606 @@
     </div>
   </div>
 
-  <!-- TILNI SOZLASH -->
+  <!-- TIL TANLASH OYNASI -->
   <div id="lang-modal" class="full-submodal">
     <div class="top-bar">
       <div class="brand" data-i18n="menuLang">Tilni sozlash</div>
       <button class="btn btn-sm btn-ghost" onclick="closeModal('lang-modal')"><i class="fa-solid fa-xmark"></i> Yopish</button>
     </div>
     <div class="card glass">
-      <div class="menu-tile" onclick="applyLanguage('uz')"><b>O‘zbekcha</b><span>UZ</span></div>
-      <div class="menu-tile" onclick="applyLanguage('ru')"><b>Русский</b><span>RU</span></div>
-      <div class="menu-tile" onclick="applyLanguage('en')"><b>English</b><span>EN</span></div>
+      <button class="btn btn-ghost" style="margin-bottom:8px; justify-content:flex-start;" onclick="setLanguage('uz')">🇺🇿 O‘zbekcha</button>
+      <button class="btn btn-ghost" style="margin-bottom:8px; justify-content:flex-start;" onclick="setLanguage('ru')">🇷🇺 Русский</button>
+      <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="setLanguage('en')">🇺🇸 English</button>
     </div>
   </div>
 
-  <!-- ADMINGA XABAR YUBORISH -->
+  <!-- ADMINGA MUROJAAT OYNASI -->
   <div id="support-modal" class="full-submodal">
     <div class="top-bar">
       <div class="brand" data-i18n="menuSupport">Adminga xabar yuborish</div>
       <button class="btn btn-sm btn-ghost" onclick="closeModal('support-modal')"><i class="fa-solid fa-xmark"></i> Yopish</button>
     </div>
     <div class="card glass">
-      <label>Xabaringizni yozing</label>
-      <textarea id="support-msg-input" rows="4" placeholder="Admindan yordam yoki taklif..."></textarea>
-      <button id="send-support-btn" class="btn" style="margin-top:10px;" onclick="sendMessageToAdmin()">Adminga yuborish</button>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Savol, shikoyat yoki taklifingizni yozing. Admin javobi shu yerda ko‘rinadi.</p>
+      <textarea id="support-msg-input" rows="3" placeholder="Xabaringizni yozing..."></textarea>
+      <button class="btn" style="margin-top:10px;" onclick="sendSupportMessage()"><i class="fa-solid fa-paper-plane"></i> Yuborish</button>
+      <div id="my-support-history" style="margin-top:14px;"></div>
     </div>
   </div>
 
-  <!-- OBUNA VA TO'LOV -->
+  <!-- OBUNA VA TO'LOV OYNASI -->
   <div id="payment-modal" class="full-submodal">
     <div class="top-bar">
       <div class="brand" data-i18n="menuSub">Obuna va To‘lov</div>
       <button class="btn btn-sm btn-ghost" onclick="closeModal('payment-modal')"><i class="fa-solid fa-xmark"></i> Yopish</button>
     </div>
     <div class="card glass">
-      <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">5 kunlik bepul obuna tugagach tarif tanlang:</div>
+      <div style="font-size:13px; color:var(--muted);">Karta: <b id="pay-card-number" style="color:var(--text);">Yuklanmoqda...</b></div>
+      <div style="font-size:12px; color:var(--muted); margin-top:3px;">Qabul qiluvchi: <b id="pay-card-holder" style="color:var(--text);">---</b></div>
+
       <div class="plan-grid">
-        <div class="plan-box" data-plan="daily" onclick="selectPlan('daily')">
-          <div style="font-size:12px; font-weight:700;">Kunlik</div>
-          <div id="price-daily-lbl" style="font-size:12px; color:var(--primary); margin-top:3px;">5 000 so‘m</div>
+        <div class="plan-box active" data-days="7" data-price="15000" onclick="selectPlan(this)">
+          <div style="font-weight:800;">7 kun</div>
+          <div style="font-size:12px; color:var(--accent);">15 000 so‘m</div>
         </div>
-        <div class="plan-box" data-plan="weekly" onclick="selectPlan('weekly')">
-          <div style="font-size:12px; font-weight:700;">Haftalik</div>
-          <div id="price-weekly-lbl" style="font-size:12px; color:var(--primary); margin-top:3px;">15 000 so‘m</div>
+        <div class="plan-box" data-days="14" data-price="25000" onclick="selectPlan(this)">
+          <div style="font-weight:800;">14 kun</div>
+          <div style="font-size:12px; color:var(--accent);">25 000 so‘m</div>
         </div>
-        <div class="plan-box active" data-plan="monthly" onclick="selectPlan('monthly')">
-          <div style="font-size:12px; font-weight:700;">Oylik</div>
-          <div id="price-monthly-lbl" style="font-size:12px; color:var(--accent); margin-top:3px;">50 000 so‘m</div>
+        <div class="plan-box" data-days="30" data-price="45000" onclick="selectPlan(this)">
+          <div style="font-weight:800;">30 kun</div>
+          <div style="font-size:12px; color:var(--accent);">45 000 so‘m</div>
         </div>
       </div>
 
-      <div style="padding:13px; border-radius:14px; background:var(--surface-2); border:1px dashed var(--border); margin:10px 0;">
-        <div style="font-size:12px; color:var(--muted);">To‘lov uchun karta:</div>
-        <div id="pay-card-number" style="font-size:17px; font-weight:800; letter-spacing:1px; margin-top:3px;">8600 1234 5678 9010</div>
-        <div id="pay-card-holder" style="font-size:12px; color:var(--accent); margin-top:2px;">ADMIN ISM FAMILIYA</div>
-      </div>
+      <label>To‘lov cheki skrinshoti</label>
+      <input type="file" id="receipt-file" accept="image/*" onchange="handleReceiptSelect(this)" />
+      <div id="receipt-preview-box" style="margin-top:8px;"></div>
 
-      <label>To‘lov cheki skrinshotini yuboring</label>
-      <input type="file" id="payment-screenshot-file" accept="image/*" />
-      <label>Izoh (ixtiyoriy)</label>
-      <input type="text" id="payment-note-input" placeholder="Masalan: 50 000 o'tkazdim" />
-      <button id="submit-pay-btn" class="btn btn-green" style="margin-top:10px;" onclick="submitPayment()">To‘lov skrinshotini yuborish</button>
-      <div id="my-payments-list" style="margin-top:12px; font-size:12px;"></div>
+      <button class="btn" style="margin-top:12px;" onclick="submitPaymentReceipt()"><i class="fa-solid fa-upload"></i> Chekni yuborish</button>
+      <div id="my-payments-status" style="margin-top:12px; font-size:12px;"></div>
     </div>
   </div>
 
-  <!-- BLOKLANGAN AKKAUNT EKRANI -->
-  <div id="account-lock-overlay" class="lock-overlay">
-    <div class="card glass" style="max-width:360px; width:100%; text-align:center;">
-      <div style="font-size:38px; color:#fb7185; margin-bottom:10px;"><i class="fa-solid fa-lock"></i></div>
-      <div style="font-weight:900; font-size:18px; margin-bottom:6px;">Akkaunt vaqtincha bloklandi</div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">5 kunlik bepul obuna muddati tugagan. Yozishish va tanishuvni davom ettirish uchun obuna to‘lovini amalga oshiring.</p>
-      <button class="btn btn-green" onclick="closeModal('account-lock-overlay'); openPaymentModal();">To‘lov qilish va chek yuborish</button>
-    </div>
-  </div>
-
-  <!-- KARTADAN BOSILGANDA OCHILADIGAN KICHIK OYNA -->
-  <div id="user-detail-sheet" class="bottom-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <div id="sheet-avatar" class="avatar-img" style="width:58px; height:58px;"></div>
+  <!-- XARITA FOYDALANUVCHI KARTASI -->
+  <div id="map-user-sheet" class="bottom-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div id="sheet-avatar" class="avatar-img"></div>
         <div>
-          <div id="sheet-name" style="font-weight:800; font-size:17px;"></div>
-          <div id="sheet-meta" style="font-size:12px; color:var(--green);"></div>
+          <div id="sheet-name" style="font-weight:800; font-size:16px;"></div>
+          <div id="sheet-meta" style="font-size:12px; color:var(--muted);"></div>
         </div>
       </div>
-      <button class="btn btn-sm btn-ghost" onclick="closeUserSheet()"><i class="fa-solid fa-xmark"></i></button>
+      <button class="icon-btn" onclick="closeMapSheet()"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <p id="sheet-hobby" style="font-size:13px; margin-top:10px;"></p>
-    <p id="sheet-bio" style="font-size:12px; color:var(--muted); margin-top:4px; margin-bottom:14px;"></p>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
-      <button class="btn" id="sheet-msg-btn"><i class="fa-regular fa-paper-plane"></i> SMS yuborish</button>
-      <button class="btn btn-ghost" id="sheet-fav-btn"><i class="fa-regular fa-heart"></i> Sevimlilarga</button>
+    <p id="sheet-bio" style="font-size:13px; color:var(--muted); margin:10px 0;"></p>
+    <div style="display:flex; gap:8px;">
+      <button class="btn" onclick="openChatFromSheet()"><i class="fa-regular fa-comment-dots"></i> Chat boshlash</button>
+      <button id="sheet-fav-btn" class="btn btn-ghost btn-sm" onclick="toggleFavoriteFromSheet()"><i class="fa-solid fa-heart"></i></button>
     </div>
-    <button class="btn btn-green" onclick="closeUserSheet(); openPaymentModal();"><i class="fa-solid fa-crown"></i> Obuna bo‘lish</button>
   </div>
 
-  <!-- KATTA QO'NG'IROQ OYNASI -->
+  <!-- 5 KUNLIK BEPUL OBUNA TUGAGANDA QULF -->
+  <div id="paywall-lock" class="lock-overlay">
+    <div class="card glass" style="max-width:380px; width:100%; text-align:center;">
+      <i class="fa-solid fa-lock" style="font-size:34px; color:var(--accent); margin-bottom:10px;"></i>
+      <h3>5 kunlik bepul sinov muddati tugadi</h3>
+      <p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">
+        Tanishuv, xarita va chatdan foydalanishni davom ettirish uchun obuna tarifini tanlang va chek yuboring.
+      </p>
+      <button class="btn" onclick="openPaymentModal()">Obuna rasmiylashtirish</button>
+    </div>
+  </div>
+
+  <!-- AUDIO / VIDEO QO'NG'IROQ OYNASI -->
   <div id="call-modal" class="call-modal">
-    <video id="call-remote-video" class="call-remote-video" autoplay playsinline></video>
-    <video id="call-local-pip" class="call-local-pip" autoplay playsinline muted></video>
+    <video id="remote-video" class="call-remote-video" autoplay playsinline></video>
+    <video id="local-video" class="call-local-pip" autoplay playsinline muted></video>
+    <audio id="remote-audio" autoplay playsinline style="display:none;"></audio>
 
     <div class="call-overlay-ui">
-      <div style="text-align:center; margin-top:16px;">
-        <div id="call-type-label" style="font-size:12px; letter-spacing:1px; color:#f472b6; font-weight:800;">AUDIO QO‘NG‘IROQ</div>
-        <div id="call-target-name" style="font-size:26px; font-weight:900; margin-top:6px;">Foydalanuvchi</div>
-        <div id="call-status-text" style="font-size:13px; color:#cbd5e1; margin-top:4px;">Ulanmoqda...</div>
+      <div style="text-align:center;">
+        <div id="call-peer-name" style="font-size:22px; font-weight:800;">Foydalanuvchi</div>
+        <div id="call-status-text" style="font-size:13px; opacity:0.85; margin-top:4px;">Ulanmoqda...</div>
       </div>
 
-      <div id="call-avatar-center" style="align-self:center; width:124px; height:124px; border-radius:50%; background:rgba(255,255,255,0.12); border:3px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:900; overflow:hidden;">
+      <div id="call-center-avatar" style="align-self:center; width:112px; height:112px; border-radius:50%; background:rgba(255,255,255,0.14); display:flex; align-items:center; justify-content:center; font-size:42px; font-weight:900; border:3px solid rgba(255,255,255,0.3);">
         ?
       </div>
 
+      <div id="incoming-call-actions" style="display:none; gap:14px; justify-content:center; margin-bottom:14px;">
+        <button class="btn btn-green" style="width:auto; padding:12px 22px;" onclick="acceptIncomingCall()"><i class="fa-solid fa-phone"></i> Qabul qilish</button>
+        <button class="btn btn-red" style="width:auto; padding:12px 22px;" onclick="rejectIncomingCall()"><i class="fa-solid fa-phone-slash"></i> Rad etish</button>
+      </div>
+
       <div class="call-controls-bar">
-        <button id="mute-toggle-btn" class="call-circle-btn" title="Mikrofon" onclick="toggleCallMute()">
-          <i class="fa-solid fa-microphone"></i>
-        </button>
-        <button id="speaker-toggle-btn" class="call-circle-btn active" title="Dinamik" onclick="toggleCallSpeaker()">
-          <i class="fa-solid fa-volume-high"></i>
-        </button>
-        <button class="call-circle-btn end" title="Yakunlash" onclick="endCall()">
-          <i class="fa-solid fa-phone-slash"></i>
-        </button>
+        <button id="btn-toggle-mic" class="call-circle-btn" onclick="toggleMuteMic()" title="Mikrofon"><i class="fa-solid fa-microphone"></i></button>
+        <button id="btn-toggle-cam" class="call-circle-btn" onclick="toggleCamera()" title="Kamera"><i class="fa-solid fa-video"></i></button>
+        <button id="btn-switch-cam" class="call-circle-btn" onclick="switchCamera()" title="Kamerani almashtirish"><i class="fa-solid fa-camera-rotate"></i></button>
+        <button class="call-circle-btn end" onclick="endCall(true)" title="Yakunlash"><i class="fa-solid fa-phone-slash"></i></button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
+  <!-- ADMIN PANEL (OVERLAY SIDEBAR) -->
   <div id="admin-modal" class="admin-modal">
-    <div class="top-bar" style="padding:12px 16px; margin:0; border-bottom:1px solid var(--border); background:var(--surface); height:64px;">
+    <div class="chat-room-header" style="height:64px; flex-shrink:0; z-index:30;">
       <div style="display:flex; align-items:center; gap:10px;">
-        <button id="admin-sidebar-toggle-btn" class="icon-btn" title="Menyu" onclick="toggleAdminSidebar()">
-          <i id="admin-sidebar-icon" class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="brand" style="margin:0;">UzChat Admin</div>
+        <button class="icon-btn" onclick="toggleAdminSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <b style="font-size:16px;">UzChat Admin</b>
       </div>
-      <button class="btn btn-sm btn-ghost" onclick="closeAdminModal()"><i class="fa-solid fa-xmark"></i> Yopish</button>
+      <button class="btn btn-sm btn-ghost" onclick="closeAdminModal()">Chiqish</button>
     </div>
 
-    <div id="admin-login-box" style="padding:18px; overflow-y:auto;">
-      <div class="card glass" style="max-width:400px; margin:20px auto;">
-        <div style="font-weight:800; font-size:16px; margin-bottom:8px;">Admin tizimiga kirish</div>
-        <label>Login</label>
-        <input type="text" id="admin-login-input" value="" autocomplete="off" placeholder="Login kiriting" />
-        <label>Parol</label>
-        <input type="password" id="admin-pass-input" value="" autocomplete="new-password" placeholder="Parol kiriting" onkeydown="if(event.key==='Enter') adminLogin()" />
-        <button class="btn" style="margin-top:12px;" onclick="adminLogin()">Kirish</button>
-      </div>
-    </div>
-
-    <div id="admin-panel-content" class="admin-body" style="display:none;">
+    <div class="admin-body">
       <div id="admin-backdrop" class="admin-backdrop" onclick="closeAdminSidebar()"></div>
+
       <aside id="admin-sidebar" class="admin-sidebar">
-        <button class="admin-nav-item active" data-atab="stats" onclick="selectAdminTab('stats')"><i class="fa-solid fa-chart-line"></i> Statistika</button>
-        <button class="admin-nav-item" data-atab="payments" onclick="selectAdminTab('payments')"><i class="fa-solid fa-credit-card"></i> To‘lovlar</button>
-        <button class="admin-nav-item" data-atab="banners" onclick="selectAdminTab('banners')"><i class="fa-solid fa-bullhorn"></i> Bannerlar</button>
-        <button class="admin-nav-item" data-atab="messages" onclick="selectAdminTab('messages')"><i class="fa-regular fa-comments"></i> Xabarlar</button>
-        <button class="admin-nav-item" data-atab="users" onclick="selectAdminTab('users')"><i class="fa-solid fa-users"></i> Foydalanuvchilar</button>
-        <button class="admin-nav-item" data-atab="settings" onclick="selectAdminTab('settings')"><i class="fa-solid fa-sliders"></i> Sozlamalar</button>
+        <button class="admin-nav-item active" data-atab="stats" onclick="switchAdminTab('stats')"><i class="fa-solid fa-chart-line"></i> Statistika</button>
+        <button class="admin-nav-item" data-atab="users" onclick="switchAdminTab('users')"><i class="fa-solid fa-users"></i> Foydalanuvchilar</button>
+        <button class="admin-nav-item" data-atab="payments" onclick="switchAdminTab('payments')"><i class="fa-solid fa-receipt"></i> To‘lovlar</button>
+        <button class="admin-nav-item" data-atab="support" onclick="switchAdminTab('support')"><i class="fa-solid fa-headset"></i> Murojaatlar</button>
+        <button class="admin-nav-item" data-atab="banners" onclick="switchAdminTab('banners')"><i class="fa-solid fa-images"></i> Bannerlar</button>
+        <button class="admin-nav-item" data-atab="settings" onclick="switchAdminTab('settings')"><i class="fa-solid fa-gear"></i> Sozlamalar</button>
       </aside>
 
-      <main class="admin-main">
+      <main class="admin-main" onclick="closeAdminSidebar()">
         <div id="atab-stats" class="admin-tab active">
           <div class="kpi-grid">
-            <div class="kpi"><div class="lbl">Hozir online</div><div id="adm-online" class="val" style="color:var(--green);">0</div></div>
-            <div class="kpi"><div class="lbl">Jami odamlar</div><div id="adm-users" class="val">0</div></div>
-            <div class="kpi"><div class="lbl">Boshlangan chatlar</div><div id="adm-chats" class="val">0</div></div>
-            <div class="kpi"><div class="lbl">Jami tushum</div><div id="adm-revenue" class="val" style="color:#34d399;">0 so‘m</div></div>
+            <div class="kpi"><div class="lbl">Jami foydalanuvchi</div><div id="st-total" class="val">0</div></div>
+            <div class="kpi"><div class="lbl">Hozir online</div><div id="st-online" class="val" style="color:var(--green);">0</div></div>
+            <div class="kpi"><div class="lbl">Kutilayotgan cheklar</div><div id="st-pending" class="val" style="color:var(--amber);">0</div></div>
+            <div class="kpi"><div class="lbl">Tasdiqlangan tushum</div><div id="st-revenue" class="val">0</div></div>
           </div>
+        </div>
+
+        <div id="atab-users" class="admin-tab">
+          <div id="admin-users-list"></div>
         </div>
 
         <div id="atab-payments" class="admin-tab">
           <div class="pay-subtabs">
-            <button id="psub-pending" class="pay-subtab active" onclick="setPaySubtab('pending')">Arizalar</button>
-            <button id="psub-approved" class="pay-subtab" onclick="setPaySubtab('approved')">Tasdiqlanganlar</button>
+            <button class="pay-subtab active" data-psub="pending" onclick="setPaymentSubtab('pending')">Kutilayotgan</button>
+            <button class="pay-subtab" data-psub="approved" onclick="setPaymentSubtab('approved')">Tasdiqlangan</button>
+            <button class="pay-subtab" data-psub="rejected" onclick="setPaymentSubtab('rejected')">Rad etilgan</button>
           </div>
-          <div id="adm-payments-list"></div>
+          <div id="admin-payments-list"></div>
+        </div>
+
+        <div id="atab-support" class="admin-tab">
+          <div id="admin-support-list"></div>
         </div>
 
         <div id="atab-banners" class="admin-tab">
           <div class="card glass">
-            <div style="font-weight:800; margin-bottom:6px;">Bosh menyuga banner qo‘shish</div>
+            <h4>Yangi banner qo‘shish</h4>
             <label>Sarlavha</label>
-            <input type="text" id="ban-title" placeholder="Masalan: Maxsus aksiya" />
+            <input type="text" id="banner-title" placeholder="Masalan: VIP tanishuv aksiyasi" />
             <label>Matn</label>
-            <input type="text" id="ban-sub" placeholder="Qisqacha tavsif" />
-            <label>Yorliq</label>
-            <input type="text" id="ban-badge" value="AKSIYA" />
-            <label>Banner rasmi (ixtiyoriy)</label>
-            <input type="file" id="ban-image-file" accept="image/*" />
-            <button class="btn" style="margin-top:10px;" onclick="addBanner()">Banner qo‘shish</button>
+            <input type="text" id="banner-sub" placeholder="Qisqa tavsif..." />
+            <label>Rasm tanlash (ixtiyoriy)</label>
+            <input type="file" id="banner-img-file" accept="image/*" onchange="handleBannerImageSelect(this)" />
+            <div id="banner-img-preview" style="margin-top:8px;"></div>
+            <button class="btn" style="margin-top:10px;" onclick="createBanner()">Banner qo‘shish</button>
           </div>
-          <div id="adm-banners-list"></div>
-        </div>
-
-        <div id="atab-messages" class="admin-tab">
-          <div id="adm-messages-list"></div>
-        </div>
-
-        <div id="atab-users" class="admin-tab">
-          <div id="adm-users-list"></div>
+          <div id="admin-banners-list"></div>
         </div>
 
         <div id="atab-settings" class="admin-tab">
           <div class="card glass">
-            <div style="font-weight:800; margin-bottom:6px;">Karta va Sayt Rangi</div>
+            <h4>To‘lov kartasi sozlamalari</h4>
             <label>Karta raqami</label>
-            <input type="text" id="adm-card-number" />
-            <label>Karta egasining ismi</label>
-            <input type="text" id="adm-card-holder" />
-            <label>Sayt asosiy rangi</label>
-            <input type="color" id="adm-theme-color" style="height:44px; padding:4px;" value="#ec4899" />
-            <button class="btn" style="margin-top:12px;" onclick="saveAdminSettings()">Sozlamalarni saqlash</button>
+            <input type="text" id="set-card-num" placeholder="8600 0000 0000 0000" />
+            <label>Karta egasi</label>
+            <input type="text" id="set-card-holder" placeholder="ISM FAMILIYA" />
+            <button class="btn" style="margin-top:12px;" onclick="saveAdminSettings()">Saqlash</button>
           </div>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- SUZUVCHI TAB BAR -->
+  <!-- SUZUVCHI PASTKI MENYU -->
   <div class="floating-nav-wrap">
     <nav class="bottom-nav">
-      <button class="nav-btn active" data-page="home" onclick="switchPage('home')"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Asosiy</span></button>
-      <button class="nav-btn" data-page="map" onclick="switchPage('map')"><i class="fa-solid fa-map-location-dot"></i><span data-i18n="navMap">Xarita</span></button>
-      <button class="nav-btn" data-page="chat" onclick="switchPage('chat')"><i class="fa-regular fa-comments"></i><span data-i18n="navChat">Chat</span></button>
-      <button class="nav-btn" data-page="profile" onclick="switchPage('profile')"><i class="fa-regular fa-user"></i><span data-i18n="navProfile">Profil</span></button>
+      <button class="nav-btn active" data-nav="home" onclick="switchPage('home')">
+        <i class="fa-solid fa-compass"></i>
+        <span data-i18n="navHome">Asosiy</span>
+      </button>
+      <button class="nav-btn" data-nav="map" onclick="switchPage('map')">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span data-i18n="navMap">Xarita</span>
+      </button>
+      <button class="nav-btn" data-nav="chat" onclick="switchPage('chat')">
+        <i class="fa-solid fa-message"></i>
+        <span data-i18n="navChat">Chat</span>
+      </button>
+      <button class="nav-btn" data-nav="profile" onclick="switchPage('profile')">
+        <i class="fa-solid fa-user"></i>
+        <span data-i18n="navProfile">Profil</span>
+      </button>
     </nav>
   </div>
 
   <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
     const I18N = {
       uz: {
-        navHome: 'Asosiy', navMap: 'Xarita', navChat: 'Chat', navProfile: 'Profil',
-        catAll: 'Barchasi', catFemale: 'Ayollar', catMale: 'Erkaklar',
-        carouselTitle: 'Tavsiya etilganlar', allUsersTitle: 'Ishtirokchilar',
-        menuProfile: 'Profil', menuLang: 'Tilni sozlash', menuTheme: 'Ekran rejimi (Dark / Light)',
-        menuSupport: 'Adminga xabar yuborish', menuSub: 'Obuna va To‘lov', langName: 'O‘zbekcha'
+        navHome: "Asosiy", navMap: "Xarita", navChat: "Chat", navProfile: "Profil",
+        catAll: "Barchasi", catFemale: "Ayollar", catMale: "Erkaklar",
+        carouselTitle: "Tavsiya etilganlar", allUsersTitle: "Ishtirokchilar",
+        menuProfile: "Profil ma’lumotlari", menuLang: "Tilni sozlash",
+        menuTheme: "Ekran rejimi (Dark / Light)", menuSupport: "Adminga xabar yuborish",
+        menuSub: "Obuna va To‘lov", langLabel: "O‘zbekcha",
+        darkLabel: "Dark rejim", lightLabel: "Light rejim"
       },
       ru: {
-        navHome: 'Главная', navMap: 'Карта', navChat: 'Чат', navProfile: 'Профиль',
-        catAll: 'Все', catFemale: 'Девушки', catMale: 'Парни',
-        carouselTitle: 'Рекомендуемые', allUsersTitle: 'Участники',
-        menuProfile: 'Профиль', menuLang: 'Язык', menuTheme: 'Тема экрана (Dark / Light)',
-        menuSupport: 'Написать админу', menuSub: 'Подписка и оплата', langName: 'Русский'
+        navHome: "Главная", navMap: "Карта", navChat: "Чат", navProfile: "Профиль",
+        catAll: "Все", catFemale: "Девушки", catMale: "Парни",
+        carouselTitle: "Рекомендуемые", allUsersTitle: "Участники",
+        menuProfile: "Данные профиля", menuLang: "Язык приложения",
+        menuTheme: "Тема экрана (Dark / Light)", menuSupport: "Написать админу",
+        menuSub: "Подписка и оплата", langLabel: "Русский",
+        darkLabel: "Тёмная тема", lightLabel: "Светлая тема"
       },
       en: {
-        navHome: 'Home', navMap: 'Map', navChat: 'Chat', navProfile: 'Profile',
-        catAll: 'All', catFemale: 'Women', catMale: 'Men',
-        carouselTitle: 'Featured', allUsersTitle: 'Members',
-        menuProfile: 'Profile', menuLang: 'Language', menuTheme: 'Screen Theme (Dark / Light)',
-        menuSupport: 'Message Admin', menuSub: 'Subscription & Pay', langName: 'English'
+        navHome: "Home", navMap: "Map", navChat: "Chat", navProfile: "Profile",
+        catAll: "All", catFemale: "Women", catMale: "Men",
+        carouselTitle: "Recommended", allUsersTitle: "Members",
+        menuProfile: "Profile details", menuLang: "Language settings",
+        menuTheme: "Screen mode (Dark / Light)", menuSupport: "Message admin",
+        menuSub: "Subscription & Payment", langLabel: "English",
+        darkLabel: "Dark mode", lightLabel: "Light mode"
       }
     };
 
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { tg.ready(); tg.expand(); }
+    let currentLang = localStorage.getItem("uzchat_lang") || "uz";
+    let currentTheme = localStorage.getItem("uzchat_theme") || "dark";
 
-    const socket = io();
-    let currentUser = null;
-    let allUsers = [];
-    let bannersList = [];
-    let activeBannerIdx = 0;
-    let bannerTimer = null;
-    let myMessages = [];
-    let activeChatPartnerId = null;
-    let selectedCategory = 'all';
-    let selectedMapCategory = 'all';
-    let selectedPlan = 'monthly';
-    let paySubtab = 'pending';
-    let adminDashboardCache = null;
-    let secretTapCount = 0;
-    let adminHideTimer = null;
-    let settingsData = { cardNumber: '8600 1234 5678 9010', cardHolder: 'ADMIN ISM FAMILIYA', themeColor: '#ec4899', prices: { daily: 5000, weekly: 15000, monthly: 50000 } };
-    let mapInstance = null;
-    let markersLayer = null;
-    let mediaRecorder = null;
-    let audioChunks = [];
-    let isRecording = false;
-    let currentAudioEl = null;
-
-    let localCallStream = null;
-    let isCallMuted = false;
-    let isCallSpeakerOn = true;
-
-    function getUserId() {
-      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) {
-        return String(tg.initDataUnsafe.user.id);
-      }
-      let localId = localStorage.getItem('uzchat_v7_uid');
-      if (!localId) {
-        localId = 'u_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('uzchat_v7_uid', localId);
-      }
-      return localId;
-    }
-
-    function getUserName() {
-      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) {
-        return tg.initDataUnsafe.user.first_name;
-      }
-      return 'Foydalanuvchi';
-    }
-
-    function formatMoney(n) {
-      return Number(n || 0).toLocaleString('uz-UZ') + ' so‘m';
-    }
-
-    function hasActiveAccess(u) {
-      if (!u) return true;
-      const now = Date.now();
-      return now < Number(u.trialEndsAt || 0) || now < Number(u.subEndsAt || 0);
-    }
-
-    function applyThemeColor(color) {
-      if (!color) return;
-      document.documentElement.style.setProperty('--accent', color);
-      const inp = document.getElementById('adm-theme-color');
-      if (inp) inp.value = color;
-    }
-
-    function applyColorMode(mode) {
-      const m = mode === 'light' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', m);
-      localStorage.setItem('uzchat_color_mode', m);
-      const lbl = document.getElementById('current-theme-label');
-      if (lbl) lbl.textContent = m === 'light' ? 'Light rejim' : 'Dark rejim';
+    function applyTheme(theme) {
+      currentTheme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem("uzchat_theme", currentTheme);
+      const lbl = document.getElementById("current-theme-label");
+      if (lbl) lbl.textContent = currentTheme === "dark" ? I18N[currentLang].darkLabel : I18N[currentLang].lightLabel;
     }
 
     function toggleColorMode() {
-      const curr = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyColorMode(curr === 'dark' ? 'light' : 'dark');
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
     }
 
     function applyLanguage(lang) {
-      const code = I18N[lang] ? lang : 'uz';
-      localStorage.setItem('uzchat_lang', code);
-      const dict = I18N[code];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
+      currentLang = I18N[lang] ? lang : "uz";
+      localStorage.setItem("uzchat_lang", currentLang);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
       });
-      document.getElementById('current-lang-label').textContent = dict.langName;
-      closeModal('lang-modal');
+      const langLbl = document.getElementById("current-lang-label");
+      if (langLbl) langLbl.textContent = I18N[currentLang].langLabel;
+      applyTheme(currentTheme);
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function openFavoritesModal() {
-      renderFavoritesPageList();
-      openModal('favorites-modal');
+    function setLanguage(lang) {
+      applyLanguage(lang);
+      closeModal("lang-modal");
     }
+
+    applyLanguage(currentLang);
+    applyTheme(currentTheme);
+
+    function getClientId() {
+      const tgUser = tg?.initDataUnsafe?.user;
+      if (tgUser?.id) return "tg_" + tgUser.id;
+      let id = localStorage.getItem("uzchat_client_id");
+      if (!id) {
+        id = "u_" + Math.random().toString(36).slice(2, 11);
+        localStorage.setItem("uzchat_client_id", id);
+      }
+      return id;
+    }
+
+    const clientId = getClientId();
+    const socket = io({ query: { clientId } });
+
+    let myProfile = {
+      clientId,
+      name: tg?.initDataUnsafe?.user?.first_name || "",
+      age: "",
+      gender: "female",
+      city: "",
+      hobby: "",
+      bio: "",
+      avatar: "",
+      isAdmin: false,
+      subscriptionExpiresAt: Date.now() + 5 * 24 * 3600 * 1000,
+      favorites: []
+    };
+
+    let allUsers = [];
+    let currentCategory = "all";
+    let currentMapCategory = "all";
+    let activeChatUser = null;
+    let selectedSheetUser = null;
+    let banners = [];
+    let bannerIndex = 0;
+    let bannerTimer = null;
+    let adminUnlocked = false;
+    let secretTaps = 0;
+    let currentPaymentSubtab = "pending";
+    let selectedPlan = { days: 7, price: 15000 };
+    let receiptBase64 = "";
+    let newBannerImageBase64 = "";
+
+    let map, myMarker, peerMarkersLayer;
+    let myCoords = [41.2995, 69.2401];
+    let hasRealGPS = false;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let currentPlayingBtn = null;
+    let currentPlayingAudio = null;
+
+    let peerConnection = null;
+    let localStream = null;
+    let remoteStream = null;
+    let activeCallPeerId = null;
+    let activeCallType = "audio";
+    let incomingCallData = null;
+    let isMicMuted = false;
+    let isCamOff = false;
+    let currentFacingMode = "user";
+    let pendingIceCandidates = [];
+
+    const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function avatarHtml(user, sizeClass = "") {
+      const initial = escapeHtml((user?.name || "?").trim().charAt(0).toUpperCase() || "?");
+      if (user?.avatar) {
+        return `<div class="avatar-img ${sizeClass}"><img src="${user.avatar}" alt="" /></div>`;
+      }
+      return `<div class="avatar-img ${sizeClass}">${initial}</div>`;
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.add("open"); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
 
     function openProfileEditorModal() {
       fillProfileForm();
-      renderFavoritesList();
-      openModal('profile-editor-modal');
+      renderMyFavoritesInEditor();
+      openModal("profile-editor-modal");
     }
-
-    function openLangModal() { openModal('lang-modal'); }
-    function openSupportModal() { openModal('support-modal'); }
-    function openPaymentModal() {
-      loadMyPayments();
-      openModal('payment-modal');
-    }
-
-    function handleSecretAdminTap() {
-      secretTapCount += 1;
-      if (secretTapCount >= 10) {
-        secretTapCount = 0;
-        const btn = document.getElementById('hidden-admin-btn');
-        btn.style.display = 'inline-flex';
-        alert('Admin panelga kirish ochildi!');
-        if (adminHideTimer) clearTimeout(adminHideTimer);
-        adminHideTimer = setTimeout(() => {
-          btn.style.display = 'none';
-        }, 5000);
-      }
-    }
+    function openFavoritesModal() { renderFavoritesPage(); openModal("favorites-modal"); }
+    function openLangModal() { openModal("lang-modal"); }
+    function openSupportModal() { loadMySupport(); openModal("support-modal"); }
+    function openPaymentModal() { loadPaymentInfo(); openModal("payment-modal"); }
 
     function switchPage(page) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      const target = document.getElementById('page-' + page);
-      if (target) target.classList.add('active');
-      const navBtn = document.querySelector(`.nav-btn[data-page="${page}"]`);
-      if (navBtn) navBtn.classList.add('active');
-
-      if (page === 'map') {
-        setTimeout(() => {
-          initMapIfNeeded();
-          mapInstance.invalidateSize();
-          renderMapMarkers();
-          requestGeolocation(false);
-        }, 120);
-      } else if (page === 'chat') {
-        renderChatThreads();
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+      document.getElementById("page-" + page)?.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.nav === page));
+      if (page === "map") {
+        initMapIfNeeded();
+        setTimeout(() => map && map.invalidateSize(), 120);
+        renderMapMarkers();
       }
+      if (page === "chat") loadChatThreads();
+      if (page === "profile") syncProfileCardUI();
     }
 
-    function setCategory(cat) {
-      selectedCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
-      renderHomeCarousel();
-      renderHomeUsers();
-    }
-
-    function setMapCategory(cat) {
-      selectedMapCategory = cat;
-      document.querySelectorAll('.map-cat-btn').forEach(b => b.classList.toggle('active', b.dataset.mcat === cat));
-      renderMapMarkers();
-    }
-
-    function getFilteredOthers() {
-      return allUsers.filter(u => {
-        if (String(u.id) === String(currentUser.id)) return false;
-        if (selectedCategory === 'female') return u.gender === 'female';
-        if (selectedCategory === 'male') return u.gender === 'male';
-        return true;
-      });
-    }
-
-    async function initApp() {
-      applyColorMode(localStorage.getItem('uzchat_color_mode') || 'dark');
-      applyLanguage(localStorage.getItem('uzchat_lang') || 'uz');
-      const uid = getUserId();
-      const uname = getUserName();
-
-      const authRes = await fetch('/api/auth', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: uid, name: uname })
-      });
-      const authData = await authRes.json();
-      currentUser = authData.user;
-      bannersList = authData.banners || [];
-      if (authData.settings) {
-        settingsData = authData.settings;
-        applySettingsToUI();
-        applyThemeColor(settingsData.themeColor);
+    function syncProfileCardUI() {
+      const mini = document.getElementById("profile-avatar-mini");
+      const initial = escapeHtml((myProfile.name || "?").trim().charAt(0).toUpperCase() || "?");
+      if (mini) {
+        mini.innerHTML = myProfile.avatar ? `<img src="${myProfile.avatar}" alt="" />` : initial;
       }
 
-      socket.emit('user_online', currentUser.id);
-      document.getElementById('home-online-count').textContent = authData.onlineCount || 1;
+      const nameEl = document.getElementById("prof-display-name");
+      const ageEl = document.getElementById("prof-display-age");
+      if (nameEl) nameEl.textContent = myProfile.name || "Foydalanuvchi";
+      if (ageEl) ageEl.textContent = myProfile.age ? String(myProfile.age) : "";
 
-      renderBanners();
-      startBannerAutoSlide();
-      fillProfileForm();
-      updateSubscriptionUI();
-      await refreshUsers();
-      await refreshMessages();
-      requestGeolocation(false);
-
-      if (!hasActiveAccess(currentUser)) {
-        openModal('account-lock-overlay');
+      const sub = document.getElementById("menu-profile-sub");
+      if (sub) {
+        const parts = [];
+        if (myProfile.city) parts.push(myProfile.city);
+        if (myProfile.hobby) parts.push(myProfile.hobby);
+        sub.textContent = parts.length ? parts.join(" • ") : "Shahar • Hobbi va qiziqishlar";
       }
-    }
 
-    function applySettingsToUI() {
-      document.getElementById('pay-card-number').textContent = settingsData.cardNumber;
-      document.getElementById('pay-card-holder').textContent = settingsData.cardHolder;
-      document.getElementById('price-daily-lbl').textContent = formatMoney(settingsData.prices.daily);
-      document.getElementById('price-weekly-lbl').textContent = formatMoney(settingsData.prices.weekly);
-      document.getElementById('price-monthly-lbl').textContent = formatMoney(settingsData.prices.monthly);
-    }
+      const favCountEl = document.getElementById("prof-fav-count");
+      if (favCountEl) favCountEl.textContent = String((myProfile.favorites || []).length);
 
-    function renderBanners() {
-      const box = document.getElementById('home-banners');
-      if (!bannersList.length) {
-        box.style.display = 'none';
-        box.innerHTML = '';
-        return;
-      }
-      box.style.display = 'block';
-      if (activeBannerIdx >= bannersList.length) activeBannerIdx = 0;
-
-      box.innerHTML = bannersList.map((b, idx) => `
-        <div class="banner-slide ${idx === activeBannerIdx ? 'active' : ''}">
-          ${b.image ? `<img src="${b.image}" class="banner-bg-img" alt="banner" />` : ''}
-          <div class="banner-scrim"></div>
-          <div class="banner-content">
-            <span class="banner-badge">${escapeHtml(b.badge || 'AKSIYA')}</span>
-            <div style="font-weight:800; font-size:15px; line-height:1.25;">${escapeHtml(b.title)}</div>
-            ${b.subtitle ? `<div style="font-size:12px; opacity:0.92; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(b.subtitle)}</div>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function startBannerAutoSlide() {
-      if (bannerTimer) clearInterval(bannerTimer);
-      bannerTimer = setInterval(() => {
-        if (bannersList.length > 1) {
-          activeBannerIdx = (activeBannerIdx + 1) % bannersList.length;
-          const slides = document.querySelectorAll('#home-banners .banner-slide');
-          slides.forEach((s, i) => s.classList.toggle('active', i === activeBannerIdx));
-        }
-      }, 3000);
-    }
-
-    function fillProfileForm() {
-      if (!currentUser) return;
-      document.getElementById('prof-name').value = currentUser.name || '';
-      document.getElementById('prof-age').value = currentUser.age || '';
-      document.getElementById('prof-gender').value = currentUser.gender || 'female';
-      document.getElementById('prof-city').value = currentUser.city || '';
-      document.getElementById('prof-hobby').value = currentUser.hobby || '';
-      document.getElementById('prof-bio').value = currentUser.bio || '';
-      renderAvatarBox(document.getElementById('my-avatar-preview'), currentUser);
-      renderAvatarBox(document.getElementById('profile-avatar-mini'), currentUser);
-      document.getElementById('menu-profile-sub').textContent = currentUser.name
-        ? `${currentUser.name}${currentUser.age ? ', ' + currentUser.age : ''} • ${currentUser.hobby || 'Profil'}`
-        : 'Rasm, ism, yosh, jins, hobbi';
-    }
-
-    function renderAvatarBox(el, user) {
-      if (!el) return;
-      if (user && user.avatar) {
-        el.innerHTML = `<img src="${user.avatar}" alt="avatar" />`;
-      } else {
-        const ch = (user && user.name ? user.name[0] : '?').toUpperCase();
-        el.innerHTML = ch;
+      const thumbEl = document.getElementById("prof-gallery-thumb");
+      if (thumbEl) {
+        thumbEl.innerHTML = myProfile.avatar
+          ? `<img src="${myProfile.avatar}" alt="" />`
+          : `<i class="fa-regular fa-image"></i>`;
       }
     }
 
     function updateSubscriptionUI() {
-      if (!currentUser) return;
+      const exp = Number(myProfile.subscriptionExpiresAt || 0);
       const now = Date.now();
-      const subEnd = Number(currentUser.subEndsAt || 0);
-      const trialEnd = Number(currentUser.trialEndsAt || 0);
-      const titleEl = document.getElementById('sub-status-title');
-      const descEl = document.getElementById('sub-status-desc');
+      const diff = exp - now;
+      const titleEl = document.getElementById("sub-status-title");
+      const descEl = document.getElementById("sub-status-desc");
+      const lockEl = document.getElementById("paywall-lock");
 
-      if (now < subEnd) {
-        const daysLeft = Math.max(1, Math.ceil((subEnd - now) / 86400000));
-        titleEl.textContent = `Pulli obuna faol (${daysLeft} kun qoldi)`;
-        descEl.textContent = 'Barcha imkoniyatlar ochiq';
-      } else if (now < trialEnd) {
-        const daysLeft = Math.max(1, Math.ceil((trialEnd - now) / 86400000));
-        titleEl.textContent = `5 kunlik bepul obuna (${daysLeft} kun qoldi)`;
-        descEl.textContent = 'Muddat tugagach akkaunt bloklanadi';
+      if (myProfile.isAdmin || diff > 0) {
+        const daysLeft = Math.max(1, Math.ceil(diff / (24 * 3600 * 1000)));
+        if (titleEl) titleEl.textContent = myProfile.isAdmin ? "Admin obuna faol" : `Obuna faol (${daysLeft} kun qoldi)`;
+        if (descEl) descEl.textContent = "Barcha tanishuv, xarita va chat funksiyalari ochiq";
+        lockEl?.classList.remove("open");
       } else {
-        titleEl.textContent = 'Obuna tugagan — Akkaunt bloklangan';
-        descEl.textContent = 'Davom etish uchun to‘lov qiling';
+        if (titleEl) titleEl.textContent = "Obuna muddati tugagan";
+        if (descEl) descEl.textContent = "Davom etish uchun tarif tanlang";
+        lockEl?.classList.add("open");
       }
     }
 
-    async function refreshUsers() {
-      const res = await fetch('/api/users');
-      const data = await res.json();
-      allUsers = data.users || [];
-      if (data.banners) { bannersList = data.banners; renderBanners(); }
-      if (data.themeColor) applyThemeColor(data.themeColor);
-      document.getElementById('home-online-count').textContent = data.onlineCount ?? 1;
-      const me = allUsers.find(u => String(u.id) === String(currentUser.id));
-      if (me) currentUser = me;
-      renderHomeCarousel();
-      renderHomeUsers();
-      renderChatThreads();
-      renderFavoritesList();
-      renderFavoritesPageList();
+    function handleSecretAdminTap() {
+      secretTaps += 1;
+      setTimeout(() => { secretTaps = 0; }, 2500);
+      if (secretTaps >= 5) {
+        secretTaps = 0;
+        const code = prompt("Admin kirish kalitini kiriting:");
+        if (!code) return;
+        socket.emit("admin:auth", { code }, (res) => {
+          if (res?.ok) {
+            adminUnlocked = true;
+            myProfile.isAdmin = true;
+            document.getElementById("hidden-admin-btn").style.display = "inline-flex";
+            updateSubscriptionUI();
+            openAdminModal();
+          } else {
+            alert(res?.message || "Kalit noto‘g‘ri");
+          }
+        });
+      }
+    }
+
+    function renderBanners() {
+      const box = document.getElementById("home-banners");
+      if (!box) return;
+      if (bannerTimer) clearInterval(bannerTimer);
+
+      const list = banners.length ? banners : [{
+        title: "Yaqin atrofdagi insonlar bilan tanishing",
+        subtitle: "Xarita, ovozli xabar va qo‘ng‘iroqlar bir joyda",
+        badge: "UzChat",
+        image: ""
+      }];
+
+      bannerIndex = 0;
+      box.innerHTML = list.map((b, idx) => `
+        <div class="banner-slide ${idx === 0 ? "active" : ""}">
+          ${b.image ? `<img class="banner-bg-img" src="${b.image}" alt="" />` : ""}
+          <div class="banner-scrim"></div>
+          <div class="banner-content">
+            <span class="banner-badge">${escapeHtml(b.badge || "Aksiya")}</span>
+            <div style="font-size:16px; font-weight:900; line-height:1.25;">${escapeHtml(b.title)}</div>
+            <div style="font-size:12px; opacity:0.9; margin-top:3px;">${escapeHtml(b.subtitle || "")}</div>
+          </div>
+        </div>
+      `).join("");
+
+      if (list.length > 1) {
+        bannerTimer = setInterval(() => {
+          const slides = box.querySelectorAll(".banner-slide");
+          if (!slides.length) return;
+          slides[bannerIndex]?.classList.remove("active");
+          bannerIndex = (bannerIndex + 1) % slides.length;
+          slides[bannerIndex]?.classList.add("active");
+        }, 4200);
+      }
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+      renderHomeLists();
+    }
+
+    function setMapCategory(cat) {
+      currentMapCategory = cat;
+      document.querySelectorAll(".map-cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.mcat === cat));
       renderMapMarkers();
     }
 
     function isFavorite(targetId) {
-      if (!currentUser || !Array.isArray(currentUser.favorites)) return false;
-      return currentUser.favorites.includes(String(targetId));
+      return (myProfile.favorites || []).includes(targetId);
     }
 
-    async function toggleFavorite(targetId, ev) {
+    function toggleFavorite(targetId, ev) {
       if (ev) ev.stopPropagation();
-      const res = await fetch('/api/favorites/toggle', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: currentUser.id, targetId: String(targetId) })
-      });
-      const data = await res.json();
-      if (data.success) {
-        currentUser.favorites = data.favorites;
-        renderHomeCarousel();
-        renderHomeUsers();
-        renderFavoritesList();
-        renderFavoritesPageList();
-        updateSheetFavButton(targetId);
-      }
-    }
-
-    function renderHomeCarousel() {
-      const box = document.getElementById('home-carousel');
-      const list = getFilteredOthers();
-      if (!list.length) {
-        box.innerHTML = `<div class="card glass" style="width:100%; color:var(--muted); font-size:13px;">Bu kategoriyada hozircha ishtirokchilar yo‘q.</div>`;
-        return;
-      }
-      box.innerHTML = list.map(u => {
-        const fav = isFavorite(u.id);
-        return `
-          <div class="carousel-card" onclick="openUserSheet('${u.id}')">
-            <div class="carousel-photo">
-              ${u.avatar ? `<img src="${u.avatar}" />` : (u.name || '?')[0].toUpperCase()}
-              <span class="carousel-badge">${u.isOnline ? '● Online' : 'Offline'}</span>
-              <button class="fav-heart-btn ${fav ? 'active' : ''}" onclick="toggleFavorite('${u.id}', event)">
-                <i class="fa-${fav ? 'solid' : 'regular'} fa-heart"></i>
-              </button>
-            </div>
-            <div class="carousel-body">
-              <div style="font-weight:800; font-size:15px;">${escapeHtml(u.name || 'Foydalanuvchi')}${u.age ? ', ' + escapeHtml(u.age) : ''}</div>
-              <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.hobby || 'Tanishuvga ochiq')}</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderHomeUsers() {
-      const box = document.getElementById('home-users-list');
-      const list = getFilteredOthers();
-      if (!list.length) {
-        box.innerHTML = `<div class="card glass" style="color:var(--muted); font-size:13px;">Hozircha boshqa foydalanuvchilar yo‘q.</div>`;
-        return;
-      }
-      box.innerHTML = list.map(u => {
-        const fav = isFavorite(u.id);
-        return `
-          <div class="user-card" onclick="openUserSheet('${u.id}')">
-            <div class="avatar-box">
-              <div class="avatar-img">${u.avatar ? `<img src="${u.avatar}" />` : (u.name || '?')[0].toUpperCase()}</div>
-              <span class="status-dot ${u.isOnline ? 'online' : ''}"></span>
-            </div>
-            <div style="flex:1; min-width:0;">
-              <div style="font-weight:700; font-size:15px;">${escapeHtml(u.name || 'Foydalanuvchi')}${u.age ? ', ' + escapeHtml(u.age) : ''}</div>
-              <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.bio || 'Tanishuvga ochiq')}</div>
-              ${u.hobby ? `<span class="tag">${escapeHtml(u.hobby)}</span>` : ''}
-            </div>
-            <button class="icon-btn" style="color:${fav ? '#fb7185' : 'var(--muted)'};" onclick="toggleFavorite('${u.id}', event)">
-              <i class="fa-${fav ? 'solid' : 'regular'} fa-heart"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderFavoritesPageList() {
-      const box = document.getElementById('favorites-page-list');
-      if (!box || !currentUser) return;
-      const favIds = Array.isArray(currentUser.favorites) ? currentUser.favorites : [];
-      const favUsers = allUsers.filter(u => favIds.includes(String(u.id)));
-      if (!favUsers.length) {
-        box.innerHTML = `<div class="card glass" style="color:var(--muted); font-size:13px;">Sevimlilar ro‘yxati bo‘sh. Yurakcha tugmasini bosib profil qo‘shing.</div>`;
-        return;
-      }
-      box.innerHTML = favUsers.map(u => `
-        <div class="user-card" onclick="closeModal('favorites-modal'); openUserSheet('${u.id}')">
-          <div class="avatar-box">
-            <div class="avatar-img">${u.avatar ? `<img src="${u.avatar}" />` : (u.name || '?')[0].toUpperCase()}</div>
-            <span class="status-dot ${u.isOnline ? 'online' : ''}"></span>
-          </div>
-          <div style="flex:1; min-width:0;">
-            <div style="font-weight:700; font-size:15px;">${escapeHtml(u.name || 'Foydalanuvchi')}${u.age ? ', ' + escapeHtml(u.age) : ''}</div>
-            <div style="font-size:12px; color:var(--muted);">${escapeHtml(u.hobby || '')}</div>
-          </div>
-          <button class="icon-btn" style="color:#fb7185;" onclick="toggleFavorite('${u.id}', event)"><i class="fa-solid fa-heart"></i></button>
-        </div>
-      `).join('');
-    }
-
-    function renderFavoritesList() {
-      const box = document.getElementById('my-favorites-list');
-      if (!box || !currentUser) return;
-      const favIds = Array.isArray(currentUser.favorites) ? currentUser.favorites : [];
-      const favUsers = allUsers.filter(u => favIds.includes(String(u.id)));
-      if (!favUsers.length) {
-        box.innerHTML = `<div style="font-size:12px; color:var(--muted);">Sevimlilar ro‘yxati bo‘sh.</div>`;
-        return;
-      }
-      box.innerHTML = favUsers.map(u => `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--border);">
-          <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="closeModal('profile-editor-modal'); openUserSheet('${u.id}')">
-            <div class="avatar-img" style="width:40px; height:40px; font-size:14px;">${u.avatar ? `<img src="${u.avatar}" />` : (u.name || '?')[0].toUpperCase()}</div>
-            <div>
-              <div style="font-weight:700; font-size:13px;">${escapeHtml(u.name)}${u.age ? ', ' + escapeHtml(u.age) : ''}</div>
-              <div style="font-size:11px; color:var(--muted);">${escapeHtml(u.hobby || '')}</div>
-            </div>
-          </div>
-          <button class="btn btn-sm btn-ghost" onclick="toggleFavorite('${u.id}', event)"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join('');
-    }
-
-    function openUserSheet(userId) {
-      const u = allUsers.find(x => String(x.id) === String(userId));
-      if (!u) return;
-      const gLabel = u.gender === 'male' ? 'Erkak' : 'Ayol';
-      document.getElementById('sheet-name').textContent = `${u.name || 'Foydalanuvchi'}${u.age ? ', ' + u.age : ''}`;
-      document.getElementById('sheet-meta').textContent = `${gLabel}${u.city ? ' • ' + u.city : ''} • ${u.isOnline ? 'Online' : 'Offline'}`;
-      document.getElementById('sheet-hobby').textContent = u.hobby ? 'Hobbi: ' + u.hobby : '';
-      document.getElementById('sheet-bio').textContent = u.bio || '';
-      renderAvatarBox(document.getElementById('sheet-avatar'), u);
-      document.getElementById('sheet-msg-btn').onclick = () => { closeUserSheet(); openChatWith(u.id); };
-      updateSheetFavButton(u.id);
-      document.getElementById('sheet-fav-btn').onclick = () => toggleFavorite(u.id);
-      document.getElementById('user-detail-sheet').classList.add('open');
-    }
-
-    function updateSheetFavButton(userId) {
-      const btn = document.getElementById('sheet-fav-btn');
-      if (!btn) return;
-      const fav = isFavorite(userId);
-      btn.innerHTML = fav
-        ? '<i class="fa-solid fa-heart" style="color:#fb7185;"></i> Sevimlilarda'
-        : '<i class="fa-regular fa-heart"></i> Sevimlilarga';
-    }
-
-    function closeUserSheet() { document.getElementById('user-detail-sheet').classList.remove('open'); }
-
-    function initMapIfNeeded() {
-      if (mapInstance) return;
-      const lat = Number(currentUser && currentUser.lat) || 41.0011;
-      const lng = Number(currentUser && currentUser.lng) || 71.6683;
-      mapInstance = L.map('map', { zoomControl: true }).setView([lat, lng], 14);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(mapInstance);
-      markersLayer = L.layerGroup().addTo(mapInstance);
-    }
-
-    function requestGeolocation(centerNow) {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
-        if (currentUser) {
-          currentUser.lat = lat;
-          currentUser.lng = lng;
-          await fetch('/api/profile', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ id: currentUser.id, lat, lng })
-          });
-        }
-        initMapIfNeeded();
-        if (centerNow && mapInstance) mapInstance.setView([lat, lng], 15);
-        renderMapMarkers();
-      }, () => {}, { enableHighAccuracy: true });
-    }
-
-    function renderMapMarkers() {
-      if (!mapInstance || !markersLayer) return;
-      markersLayer.clearLayers();
-      allUsers.forEach(u => {
-        if (u.lat === undefined || u.lng === undefined) return;
-        const isMe = String(u.id) === String(currentUser.id);
-        if (!isMe) {
-          if (selectedMapCategory === 'female' && u.gender !== 'female') return;
-          if (selectedMapCategory === 'male' && u.gender !== 'male') return;
-        }
-        const initial = (u.name || '?')[0].toUpperCase();
-        const inner = u.avatar ? `<img src="${u.avatar}" />` : initial;
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="map-avatar-pin ${isMe ? 'me' : ''}">${inner}</div>`,
-          iconSize: [44, 44],
-          iconAnchor: [22, 22]
-        });
-        const marker = L.marker([Number(u.lat), Number(u.lng)], { icon }).addTo(markersLayer);
-        marker.bindTooltip(isMe ? 'Siz' : (u.name || 'Foydalanuvchi'), { direction: 'top', offset: [0, -18] });
-        if (!isMe) marker.on('click', () => openUserSheet(u.id));
-      });
-    }
-
-    async function refreshMessages() {
-      if (!currentUser) return;
-      const res = await fetch('/api/messages/' + encodeURIComponent(currentUser.id));
-      const data = await res.json();
-      myMessages = data.messages || [];
-      renderChatThreads();
-      if (activeChatPartnerId) renderRoomMessages();
-    }
-function renderChatThreads() {
-  const box = document.getElementById('chat-threads-list');
-  if (!currentUser) return;
-
-  const partnerMap = new Map();
-
-  myMessages.forEach(m => {
-    const isFromMe = String(m.from) === String(currentUser.id);
-    const isToMe = String(m.to) === String(currentUser.id);
-    if (!isFromMe && !isToMe) return;
-
-    const partnerId = String(isFromMe ? m.to : m.from);
-    if (!partnerId || partnerId === String(currentUser.id)) return;
-
-    const prev = partnerMap.get(partnerId);
-    if (!prev || new Date(m.createdAt || 0) >= new Date(prev.createdAt || 0)) {
-      partnerMap.set(partnerId, m);
-    }
-  });
-
-  const threads = Array.from(partnerMap.entries())
-    .sort((a, b) => new Date(b[1].createdAt || 0) - new Date(a[1].createdAt || 0))
-    .map(([partnerId, last]) => {
-      const u = allUsers.find(x => String(x.id) === partnerId) || {
-        id: partnerId,
-        name: 'Foydalanuvchi',
-        avatar: '',
-        isOnline: false
-      };
-      return { u, last };
-    });
-
-  if (!threads.length) {
-    box.innerHTML = `<div class="card glass" style="color:var(--muted); font-size:13px;">Hozircha chatlar bo‘sh. Suhbat boshlash uchun ishtirokchi profilidan "SMS yuborish" tugmasini bosing.</div>`;
-    return;
-  }
-
-  box.innerHTML = threads.map(({ u, last }) => {
-    let preview = last.type === 'image' ? '📷 Rasm' : last.type === 'voice' ? '🎤 Ovozli xabar' : last.content;
-    return `
-      <div class="user-card" onclick="openChatWith('${u.id}')">
-        <div class="avatar-box">
-          <div class="avatar-img">${u.avatar ? `<img src="${u.avatar}" />` : (u.name || '?')[0].toUpperCase()}</div>
-          <span class="status-dot ${u.isOnline ? 'online' : ''}"></span>
-        </div>
-        <div style="flex:1; min-width:0;">
-          <div style="font-weight:700; font-size:14px;">${escapeHtml(u.name || 'Foydalanuvchi')}</div>
-          <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(preview)}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-    function canStartMessaging() {
-      if (!hasActiveAccess(currentUser)) {
-        openModal('account-lock-overlay');
-        return false;
-      }
-      if (!currentUser || !currentUser.isProfileComplete) {
-        alert('SMS yuborish uchun avval Profil bo‘limida rasm, ism, yosh va hobbi ma’lumotlarini saqlang!');
-        openProfileEditorModal();
-        return false;
-      }
-      return true;
-    }
-
-    function openChatWith(partnerId) {
-      if (!canStartMessaging()) return;
-      const partner = allUsers.find(u => String(u.id) === String(partnerId));
-      if (!partner) return;
-      activeChatPartnerId = String(partner.id);
-      document.getElementById('room-user-name').textContent = partner.name || 'Foydalanuvchi';
-      document.getElementById('room-user-status').textContent = partner.isOnline ? 'Online' : 'Offline';
-      document.getElementById('room-user-status').style.color = partner.isOnline ? 'var(--green)' : 'var(--muted)';
-      document.getElementById('chat-room').classList.add('open');
-      renderRoomMessages();
-    }
-
-    function closeChatRoom() {
-      activeChatPartnerId = null;
-      document.getElementById('chat-room').classList.remove('open');
-    }
-
-    function playVoiceNote(url, btnEl) {
-      if (currentAudioEl) {
-        currentAudioEl.pause();
-      }
-      const audio = new Audio(url);
-      currentAudioEl = audio;
-      const icon = btnEl.querySelector('i');
-      icon.className = 'fa-solid fa-pause';
-      audio.play().catch(() => {});
-      audio.onended = () => { icon.className = 'fa-solid fa-play'; };
-    }
-
-    function renderRoomMessages() {
-      if (!activeChatPartnerId) return;
-      const box = document.getElementById('chat-messages');
-      const conv = myMessages.filter(m =>
-        (String(m.from) === String(currentUser.id) && String(m.to) === String(activeChatPartnerId)) ||
-        (String(m.from) === String(activeChatPartnerId) && String(m.to) === String(currentUser.id))
-      );
-      const heights = [45, 75, 55, 90, 65, 85, 50, 70, 60, 80];
-
-      box.innerHTML = conv.map(m => {
-        const mine = String(m.from) === String(currentUser.id);
-        const time = new Date(m.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        let bodyHtml = '';
-        if (m.type === 'image') {
-          bodyHtml = `<img src="${m.content}" class="chat-photo" />`;
-        } else if (m.type === 'voice') {
-          const bars = heights.map(h => `<span class="voice-bar" style="height:${Math.round(h/4.2)}px;"></span>`).join('');
-          bodyHtml = `
-            <div class="voice-bubble">
-              <button class="voice-play-btn" onclick="playVoiceNote('${m.content}', this)"><i class="fa-solid fa-play"></i></button>
-              <div class="voice-bars">${bars}</div>
-              <span style="font-size:11px; opacity:0.85;">${escapeHtml(m.duration || 'Voice')}</span>
-            </div>
-          `;
-        } else {
-          bodyHtml = `<div>${escapeHtml(m.content)}</div>`;
-        }
-
-        const rxObj = m.reactions || {};
-        const rxCounts = {};
-        Object.values(rxObj).forEach(emo => { rxCounts[emo] = (rxCounts[emo] || 0) + 1; });
-        const rxBadges = Object.entries(rxCounts).map(([emo, cnt]) =>
-          `<span class="react-chip" style="border-color:var(--accent);">${emo} ${cnt > 1 ? cnt : ''}</span>`
-        ).join('');
-
-        return `
-          <div class="msg-wrap ${mine ? 'mine' : 'theirs'}" id="msg_${m.id}">
-            <div class="msg ${mine ? 'mine' : 'theirs'}">
-              ${bodyHtml}
-              <div class="msg-time">${time}</div>
-            </div>
-            <div class="msg-actions-row">
-              ${rxBadges}
-              <button class="react-chip" onclick="reactMsg('${m.id}', '❤️')">❤️</button>
-              <button class="react-chip" onclick="reactMsg('${m.id}', '🔥')">🔥</button>
-              <button class="react-chip" onclick="reactMsg('${m.id}', '😂')">😂</button>
-              <button class="msg-del-btn" title="O‘chirish" onclick="deleteMsg('${m.id}')"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function reactMsg(messageId, emoji) {
-      socket.emit('react_message', { messageId, userId: currentUser.id, emoji });
-    }
-
-    function deleteMsg(messageId) {
-      socket.emit('delete_message', { messageId });
-    }
-
-    function sendTextMessage() {
-      if (!canStartMessaging() || !activeChatPartnerId) return;
-      const input = document.getElementById('chat-text-input');
-      const text = input.value.trim();
-      if (!text) return;
-      socket.emit('send_message', { from: currentUser.id, to: activeChatPartnerId, type: 'text', content: text });
-      input.value = '';
-    }
-
-    async function sendChatImage(input) {
-      if (!canStartMessaging() || !activeChatPartnerId || !input.files[0]) return;
-      const dataUrl = await fileToCompressedDataURL(input.files[0], 720);
-      socket.emit('send_message', { from: currentUser.id, to: activeChatPartnerId, type: 'image', content: dataUrl });
-      input.value = '';
-    }
-
-    async function toggleVoiceRecord() {
-      if (!canStartMessaging() || !activeChatPartnerId) return;
-      const btn = document.getElementById('voice-btn');
-      if (!isRecording) {
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const startTs = Date.now();
-          mediaRecorder = new MediaRecorder(stream);
-          audioChunks = [];
-          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-          mediaRecorder.onstop = async () => {
-            stream.getTracks().forEach(t => t.stop());
-            const sec = Math.max(1, Math.round((Date.now() - startTs) / 1000));
-            const dur = `0:${sec < 10 ? '0' + sec : sec}`;
-            const blob = new Blob(audioChunks, { type: 'audio/webm' });
-            const fd = new FormData();
-            fd.append('file', blob, 'voice.webm');
-            const res = await fetch('/api/upload', { method: 'POST', body: fd });
-            const data = await res.json();
-            if (data.url) {
-              socket.emit('send_message', { from: currentUser.id, to: activeChatPartnerId, type: 'voice', content: data.url, duration: dur });
-            }
-          };
-          mediaRecorder.start();
-          isRecording = true;
-          btn.classList.add('recording');
-        } catch (err) {
-          alert('Mikrofonga ruxsat berilmadi!');
-        }
-      } else {
-        mediaRecorder.stop();
-        isRecording = false;
-        btn.classList.remove('recording');
-      }
-    }
-
-    async function startCall(type, incomingPartnerId = null, incomingSenderName = null) {
-      const targetId = incomingPartnerId || activeChatPartnerId;
-      if (!targetId) return;
-      const partner = allUsers.find(u => String(u.id) === String(targetId));
-      const displayName = incomingSenderName || (partner ? partner.name : 'Foydalanuvchi');
-
-      document.getElementById('call-type-label').textContent = type === 'video' ? 'VIDEO QO‘NG‘IROQ' : 'AUDIO QO‘NG‘IROQ';
-      document.getElementById('call-target-name').textContent = displayName;
-      document.getElementById('call-status-text').textContent = incomingPartnerId ? 'Ulandi!' : 'Chaqirilmoqda...';
-
-      const remoteVid = document.getElementById('call-remote-video');
-      const localPip = document.getElementById('call-local-pip');
-      const centerAv = document.getElementById('call-avatar-center');
-
-      if (partner && partner.avatar) {
-        centerAv.innerHTML = `<img src="${partner.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
-      } else {
-        centerAv.textContent = (displayName || '?')[0].toUpperCase();
-      }
-
-      if (type === 'video') {
-        centerAv.style.display = 'none';
-        remoteVid.style.display = 'block';
-        localPip.style.display = 'block';
-        try {
-          localCallStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
-          localPip.srcObject = localCallStream;
-          remoteVid.srcObject = localCallStream;
-        } catch (e) {}
-      } else {
-        centerAv.style.display = 'flex';
-        remoteVid.style.display = 'none';
-        localPip.style.display = 'none';
-        try {
-          localCallStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        } catch (e) {}
-      }
-
-      isCallMuted = false;
-      isCallSpeakerOn = true;
-      document.getElementById('mute-toggle-btn').classList.remove('active');
-      document.getElementById('speaker-toggle-btn').classList.add('active');
-      openModal('call-modal');
-
-      if (!incomingPartnerId) {
-        socket.emit('call_signal', {
-          from: currentUser.id,
-          fromName: currentUser.name,
-          to: String(targetId),
-          type
-        });
-      }
-    }
-
-    function toggleCallMute() {
-      isCallMuted = !isCallMuted;
-      if (localCallStream) {
-        localCallStream.getAudioTracks().forEach(t => { t.enabled = !isCallMuted; });
-      }
-      const btn = document.getElementById('mute-toggle-btn');
-      btn.classList.toggle('active', isCallMuted);
-      btn.innerHTML = `<i class="fa-solid fa-microphone${isCallMuted ? '-slash' : ''}"></i>`;
-    }
-
-    function toggleCallSpeaker() {
-      isCallSpeakerOn = !isCallSpeakerOn;
-      const remoteVid = document.getElementById('call-remote-video');
-      if (remoteVid) remoteVid.muted = !isCallSpeakerOn;
-      const btn = document.getElementById('speaker-toggle-btn');
-      btn.classList.toggle('active', isCallSpeakerOn);
-      btn.innerHTML = `<i class="fa-solid fa-volume-${isCallSpeakerOn ? 'high' : 'xmark'}"></i>`;
-    }
-
-    function endCall() {
-      if (localCallStream) {
-        localCallStream.getTracks().forEach(t => t.stop());
-        localCallStream = null;
-      }
-      closeModal('call-modal');
-    }
-
-    function fileToCompressedDataURL(file, maxSize = 600) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let w = img.width, h = img.height;
-            if (w > maxSize || h > maxSize) {
-              if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
-              else { w = Math.round(w * maxSize / h); h = maxSize; }
-            }
-            canvas.width = w; canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleAvatarSelect(input) {
-      if (!input.files || !input.files[0]) return;
-      const st = document.getElementById('avatar-status-txt');
-      st.textContent = 'Rasm tayyorlanmoqda...';
-      const compressed = await fileToCompressedDataURL(input.files[0], 420);
-      currentUser.avatar = compressed;
-      renderAvatarBox(document.getElementById('my-avatar-preview'), currentUser);
-      renderAvatarBox(document.getElementById('profile-avatar-mini'), currentUser);
-      st.textContent = 'Rasm tanlandi! "Profilni saqlash" tugmasini bosing.';
-      st.style.color = '#34d399';
-    }
-
-    async function saveProfile() {
-      const btn = document.getElementById('save-profile-btn');
-      btn.disabled = true;
-      btn.textContent = 'Saqlanmoqda...';
-      try {
-        const payload = {
-          id: currentUser.id,
-          name: document.getElementById('prof-name').value.trim(),
-          age: document.getElementById('prof-age').value.trim(),
-          gender: document.getElementById('prof-gender').value,
-          city: document.getElementById('prof-city').value.trim(),
-          hobby: document.getElementById('prof-hobby').value.trim(),
-          bio: document.getElementById('prof-bio').value.trim(),
-          avatar: currentUser.avatar || ''
-        };
-        const res = await fetch('/api/profile', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data.user) {
-          currentUser = data.user;
-          fillProfileForm();
-          await refreshUsers();
-          alert(currentUser.isProfileComplete ? 'Profil saqlandi!' : 'Saqlandi! Xabar yozish uchun rasm, ism, yosh va hobbini to‘ldiring.');
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Profilni saqlash';
-      }
-    }
-
-    async function sendMessageToAdmin() {
-      const txt = document.getElementById('support-msg-input').value.trim();
-      if (!txt) return alert('Xabar matnini kiriting!');
-      const res = await fetch('/api/admin-messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: currentUser.id, message: txt })
-      });
-      if (res.ok) {
-        document.getElementById('support-msg-input').value = '';
-        alert('Xabaringiz adminga yuborildi!');
-        closeModal('support-modal');
-      }
-    }
-
-    function selectPlan(plan) {
-      selectedPlan = plan;
-      document.querySelectorAll('.plan-box').forEach(b => b.classList.toggle('active', b.dataset.plan === plan));
-    }
-
-    async function submitPayment() {
-      const fileInput = document.getElementById('payment-screenshot-file');
-      if (!fileInput.files || !fileInput.files[0]) {
-        return alert('Iltimos, to‘lov cheki skrinshotini tanlang!');
-      }
-      const btn = document.getElementById('submit-pay-btn');
-      btn.disabled = true;
-      btn.textContent = 'Yuborilmoqda...';
-      try {
-        const screenshot = await fileToCompressedDataURL(fileInput.files[0], 800);
-        const amount = settingsData.prices[selectedPlan] || 50000;
-        const note = document.getElementById('payment-note-input').value.trim();
-        const res = await fetch('/api/payments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId: currentUser.id, plan: selectedPlan, amount, screenshot, note })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          fileInput.value = '';
-          document.getElementById('payment-note-input').value = '';
-          alert('To‘lov cheki adminga yuborildi! Tasdiqlangach obuna faollashadi.');
-          await loadMyPayments();
-          if (document.getElementById('admin-panel-content').style.display === 'flex') {
-            loadAdminDashboard();
+      if (!targetId || targetId === clientId) return;
+      socket.emit("favorite:toggle", { targetClientId: targetId }, (res) => {
+        if (res?.ok && Array.isArray(res.favorites)) {
+          myProfile.favorites = res.favorites;
+          syncProfileCardUI();
+          renderHomeLists();
+          renderFavoritesPage();
+          renderMyFavoritesInEditor();
+          if (selectedSheetUser && selectedSheetUser.clientId === targetId) {
+            updateSheetFavBtn();
           }
-        } else {
-          alert(data.error || 'To‘lov yuborishda xatolik!');
         }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'To‘lov skrinshotini yuborish';
-      }
-    }
-
-    async function loadMyPayments() {
-      if (!currentUser) return;
-      const res = await fetch('/api/payments/user/' + encodeURIComponent(currentUser.id));
-      const data = await res.json();
-      const box = document.getElementById('my-payments-list');
-      const list = data.payments || [];
-      box.innerHTML = list.map(p => {
-        const st = p.status === 'approved' ? '<span style="color:var(--green);">Tasdiqlandi</span>'
-          : p.status === 'rejected' ? '<span style="color:var(--rose);">Rad etildi</span>'
-          : '<span style="color:var(--amber);">Tekshirilmoqda</span>';
-        return `<div style="padding:8px 0; border-top:1px solid var(--border); display:flex; justify-content:space-between;"><span>${formatMoney(p.amount)}</span><b>${st}</b></div>`;
-      }).join('');
-    }
-
-    function openAdminModal() {
-      document.getElementById('admin-login-input').value = '';
-      document.getElementById('admin-pass-input').value = '';
-      openModal('admin-modal');
-    }
-
-    function closeAdminModal() {
-      closeAdminSidebar();
-      closeModal('admin-modal');
-    }
-
-    function openAdminSidebar() {
-      const sb = document.getElementById('admin-sidebar');
-      const bd = document.getElementById('admin-backdrop');
-      if (sb) sb.classList.add('open');
-      if (bd) bd.classList.add('open');
-    }
-
-    function closeAdminSidebar() {
-      const sb = document.getElementById('admin-sidebar');
-      const bd = document.getElementById('admin-backdrop');
-      if (sb) sb.classList.remove('open');
-      if (bd) bd.classList.remove('open');
-    }
-
-    function toggleAdminSidebar() {
-      const sb = document.getElementById('admin-sidebar');
-      if (!sb) return;
-      if (sb.classList.contains('open')) {
-        closeAdminSidebar();
-      } else {
-        openAdminSidebar();
-      }
-    }
-
-    function selectAdminTab(tab) {
-      document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.toggle('active', b.dataset.atab === tab));
-      document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t.id === 'atab-' + tab));
-      closeAdminSidebar();
-    }
-
-    function setPaySubtab(sub) {
-      paySubtab = sub;
-      document.getElementById('psub-pending').classList.toggle('active', sub === 'pending');
-      document.getElementById('psub-approved').classList.toggle('active', sub === 'approved');
-      if (adminDashboardCache) renderAdminPayments(adminDashboardCache.payments || []);
-    }
-
-    async function adminLogin() {
-      const login = document.getElementById('admin-login-input').value.trim();
-      const password = document.getElementById('admin-pass-input').value.trim();
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ login, password })
       });
-      const data = await res.json();
-      if (!data.success) return alert(data.message || 'Login yoki parol noto‘g‘ri!');
-      document.getElementById('admin-login-box').style.display = 'none';
-      document.getElementById('admin-panel-content').style.display = 'flex';
-      openAdminSidebar();
-      loadAdminDashboard();
     }
 
-    async function loadAdminDashboard() {
-      const res = await fetch('/api/admin/dashboard');
-      const d = await res.json();
-      adminDashboardCache = d;
-      document.getElementById('adm-online').textContent = d.onlineCount;
-      document.getElementById('adm-users').textContent = d.totalUsers;
-      document.getElementById('adm-chats').textContent = d.totalChats;
-      document.getElementById('adm-revenue').textContent = formatMoney(d.totalRevenue);
+    function renderHomeLists() {
+      const others = allUsers.filter((u) => u.clientId !== clientId);
+      const filtered = others.filter((u) => currentCategory === "all" || u.gender === currentCategory);
 
-      if (d.settings) {
-        document.getElementById('adm-card-number').value = d.settings.cardNumber || '';
-        document.getElementById('adm-card-holder').value = d.settings.cardHolder || '';
-        if (d.settings.themeColor) applyThemeColor(d.settings.themeColor);
-      }
+      const onlineCount = allUsers.filter((u) => u.online).length || 1;
+      const onlineEl = document.getElementById("home-online-count");
+      if (onlineEl) onlineEl.textContent = String(onlineCount);
 
-      renderAdminPayments(d.payments || []);
-      renderAdminBanners(d.banners || []);
-      renderAdminMessages(d.adminMessages || [], d.users || []);
-      renderAdminUsers(d.users || []);
-    }
-
-    function renderAdminPayments(payments) {
-      const box = document.getElementById('adm-payments-list');
-      const filtered = payments.filter(p => paySubtab === 'approved' ? p.status === 'approved' : p.status !== 'approved');
-      if (!filtered.length) {
-        box.innerHTML = `<div class="card glass" style="color:var(--muted); font-size:13px;">Bu bo‘limda hozircha yozuvlar yo‘q.</div>`;
-        return;
-      }
-      box.innerHTML = filtered.map(p => `
-        <div class="card glass" style="padding:12px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <div class="avatar-img" style="width:42px; height:42px; font-size:15px;">${p.userAvatar ? `<img src="${p.userAvatar}" />` : (p.userName || '?')[0].toUpperCase()}</div>
-              <div>
-                <div style="font-weight:800; font-size:14px;">${escapeHtml(p.userName)}</div>
-                <div style="font-size:11px; color:var(--muted);">${p.plan} • ${formatMoney(p.amount)} • ${p.status}</div>
+      const carousel = document.getElementById("home-carousel");
+      const featured = filtered.length ? filtered : others;
+      if (carousel) {
+        carousel.innerHTML = featured.slice(0, 10).map((u) => {
+          const fav = isFavorite(u.clientId);
+          const initial = escapeHtml((u.name || "?").charAt(0).toUpperCase());
+          return `
+            <div class="carousel-card" onclick="openChatWithUser('${u.clientId}')">
+              <div class="carousel-photo">
+                ${u.avatar ? `<img src="${u.avatar}" alt="" />` : `<span>${initial}</span>`}
+                <span class="carousel-badge">${u.online ? "● Online" : "Offline"}</span>
+                <button class="fav-heart-btn ${fav ? "active" : ""}" onclick="toggleFavorite('${u.clientId}', event)">
+                  <i class="fa-solid fa-heart"></i>
+                </button>
+              </div>
+              <div class="carousel-body">
+                <div style="font-weight:800; font-size:15px;">${escapeHtml(u.name || "Ismsiz")}${u.age ? `, ${u.age}` : ""}</div>
+                <div style="font-size:11px; color:var(--muted);">${escapeHtml(u.city || "Hudud ko‘rsatilmagan")}</div>
+                ${u.hobby ? `<div><span class="tag">${escapeHtml(u.hobby)}</span></div>` : ""}
               </div>
             </div>
-            <div style="display:flex; gap:6px;">
-              ${p.screenshot ? `<button class="btn btn-sm btn-ghost" onclick="viewScreenshot('${p.screenshot}')">Chekni ko‘rish</button>` : ''}
-              ${p.status !== 'approved' ? `<button class="btn btn-sm btn-green" onclick="approvePayment('${p.id}')">Ruxsat berish</button>` : ''}
+          `;
+        }).join("") || `<div style="color:var(--muted); font-size:13px; padding:10px;">Hozircha profillar yo‘q</div>`;
+      }
+
+      const listEl = document.getElementById("home-users-list");
+      if (listEl) {
+        listEl.innerHTML = filtered.map((u) => {
+          const fav = isFavorite(u.clientId);
+          return `
+            <div class="user-card" onclick="openChatWithUser('${u.clientId}')">
+              <div class="avatar-box">
+                ${avatarHtml(u)}
+                <span class="status-dot ${u.online ? "online" : ""}"></span>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:15px;">${escapeHtml(u.name || "Ismsiz")}${u.age ? `, ${u.age}` : ""}</div>
+                <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${escapeHtml(u.city || "")}${u.hobby ? ` • ${escapeHtml(u.hobby)}` : ""}
+                </div>
+              </div>
+              <button class="icon-btn" style="${fav ? "color:#fb7185; border-color:rgba(244,63,94,0.45);" : ""}" onclick="toggleFavorite('${u.clientId}', event)">
+                <i class="fa-solid fa-heart"></i>
+              </button>
             </div>
-          </div>
-          ${p.note ? `<div style="font-size:12px; color:var(--muted); margin-top:8px;">Izoh: ${escapeHtml(p.note)}</div>` : ''}
-        </div>
-      `).join('');
-    }
-
-    function viewScreenshot(src) {
-      const w = window.open('', '_blank');
-      if (w) {
-        w.document.write(`<body style="margin:0;background:#070b14;display:flex;align-items:center;justify-content:center;"><img src="${src}" style="max-width:100%;max-height:100vh;"/></body>`);
+          `;
+        }).join("") || `<div class="card glass" style="text-align:center; color:var(--muted);">Bu kategoriyada ishtirokchi topilmadi</div>`;
       }
     }
 
-    async function addBanner() {
-      const title = document.getElementById('ban-title').value.trim();
-      const subtitle = document.getElementById('ban-sub').value.trim();
-      const badge = document.getElementById('ban-badge').value.trim() || 'AKSIYA';
-      const fileInput = document.getElementById('ban-image-file');
-      if (!title) return alert('Sarlavha kiriting!');
-
-      let image = '';
-      if (fileInput && fileInput.files && fileInput.files[0]) {
-        image = await fileToCompressedDataURL(fileInput.files[0], 900);
-      }
-
-      const res = await fetch('/api/admin/banners', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, subtitle, badge, image })
-      });
-      if (res.ok) {
-        document.getElementById('ban-title').value = '';
-        document.getElementById('ban-sub').value = '';
-        if (fileInput) fileInput.value = '';
-        activeBannerIdx = 0;
-        loadAdminDashboard();
-        refreshUsers();
-      }
-    }
-
-    function renderAdminBanners(banners) {
-      const box = document.getElementById('adm-banners-list');
-      box.innerHTML = banners.map(b => `
-        <div class="card glass" style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px;">
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            ${b.image ? `<img src="${b.image}" style="width:54px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0;" />` : ''}
-            <div style="min-width:0;">
-              <div style="font-weight:800; font-size:14px;">${escapeHtml(b.title)}</div>
-              <div style="font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(b.subtitle || '')}</div>
-            </div>
-          </div>
-          <button class="btn btn-sm btn-red" onclick="deleteBanner('${b.id}')"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join('') || '';
-    }
-
-    async function deleteBanner(id) {
-      await fetch('/api/admin/banners/' + encodeURIComponent(id), { method: 'DELETE' });
-      loadAdminDashboard();
-      refreshUsers();
-    }
-
-    function renderAdminMessages(list, users) {
-      const box = document.getElementById('adm-messages-list');
-      if (!list.length) {
-        box.innerHTML = `<div class="card glass" style="color:var(--muted); font-size:13px;">Foydalanuvchilardan xabarlar yo‘q.</div>`;
-        return;
-      }
-      box.innerHTML = list.map(m => {
-        const u = users.find(x => String(x.id) === String(m.userId));
-        return `
-          <div class="card glass" style="padding:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-              <b>${escapeHtml(m.userName || 'Foydalanuvchi')}</b>
-              <button class="btn btn-sm btn-ghost" onclick="inspectUserInAdmin('${m.userId}')">Profilini ko‘rish</button>
-            </div>
-            <div style="font-size:13px;">${escapeHtml(m.message)}</div>
-            ${u ? `<div style="font-size:11px; color:var(--muted); margin-top:6px;">Yosh: ${escapeHtml(u.age || '-')} • Hobbi: ${escapeHtml(u.hobby || '-')} • Bio: ${escapeHtml(u.bio || '-')}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function inspectUserInAdmin(uid) {
-      const u = (adminDashboardCache && adminDashboardCache.users || []).find(x => String(x.id) === String(uid));
-      if (!u) return alert('Profil topilmadi');
-      alert(`Ism: ${u.name || '-'}
-Yosh: ${u.age || '-'}
-Jins: ${u.gender || '-'}
-Shahar: ${u.city || '-'}
-Hobbi: ${u.hobby || '-'}
-Bio: ${u.bio || '-'}`);
-    }
-
-    function renderAdminUsers(users) {
-      const box = document.getElementById('adm-users-list');
-      box.innerHTML = users.map(u => `
-        <div class="card glass" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px;">
-          <div>
-            <div style="font-weight:800; font-size:13px;">${escapeHtml(u.name || 'Foydalanuvchi')} ${u.isDemo ? '<span style="color:var(--accent);">(Demo)</span>' : ''}</div>
-            <div style="font-size:11px; color:var(--muted);">ID: ${escapeHtml(u.id)} • Yosh: ${escapeHtml(u.age || '-')}</div>
-          </div>
-          <button class="btn btn-sm btn-red" onclick="deleteUserFromAdmin('${u.id}')">O‘chirish</button>
-        </div>
-      `).join('') || '';
-    }
-
-    async function deleteUserFromAdmin(uid) {
-      if (!confirm('Foydalanuvchini o‘chirmoqchimisiz?')) return;
-      await fetch('/api/admin/users/' + encodeURIComponent(uid), { method: 'DELETE' });
-      loadAdminDashboard();
-      refreshUsers();
-    }
-
-    async function saveAdminSettings() {
-      const cardNumber = document.getElementById('adm-card-number').value.trim();
-      const cardHolder = document.getElementById('adm-card-holder').value.trim();
-      const themeColor = document.getElementById('adm-theme-color').value;
-      const res = await fetch('/api/admin/settings', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cardNumber, cardHolder, themeColor })
-      });
-      if (res.ok) {
-        const d = await res.json();
-        settingsData = d.settings;
-        applySettingsToUI();
-        applyThemeColor(settingsData.themeColor);
-        alert('Sozlamalar va sayt rangi saqlandi!');
-      }
-    }
-
-    async function approvePayment(id) {
-      await fetch('/api/admin/payments/' + encodeURIComponent(id) + '/approve', { method: 'POST' });
-      loadAdminDashboard();
-      initApp();
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    socket.on('online_count', (count) => {
-      document.getElementById('home-online-count').textContent = Math.max(count, 1);
-    });
-    socket.on('online_users', () => refreshUsers());
-    socket.on('banners_updated', (b) => { bannersList = b || []; activeBannerIdx = 0; renderBanners(); });
-    socket.on('theme_updated', (color) => applyThemeColor(color));
-    socket.on('account_locked', () => openModal('account-lock-overlay'));
-    socket.on('payments_updated', () => {
-      if (document.getElementById('admin-panel-content').style.display === 'flex') {
-        loadAdminDashboard();
-      }
-    });
-
-    socket.on('receive_message', (msg) => {
-      if (String(msg.from) === String(currentUser.id) || String(msg.to) === String(currentUser.id)) {
-        myMessages.push(msg);
-        renderChatThreads();
-        if (activeChatPartnerId && (String(msg.from) === String(activeChatPartnerId) || String(msg.to) === String(activeChatPartnerId))) {
-          renderRoomMessages();
-        }
-      }
-    });
-
-    socket.on('message_updated', (updatedMsg) => {
-      const idx = myMessages.findIndex(x => x.id === updatedMsg.id);
-      if (idx !== -1) {
-        myMessages[idx] = updatedMsg;
-        if (activeChatPartnerId) renderRoomMessages();
-      }
-    });
-
-    socket.on('message_deleted', ({ messageId }) => {
-      myMessages = myMessages.filter(x => x.id !== messageId);
-      renderChatThreads();
-      if (activeChatPartnerId) renderRoomMessages();
-    });
-
-    socket.on('call_signal', (data) => {
-      if (currentUser && String(data.to) === String(currentUser.id) && String(data.from) !== String(currentUser.id)) {
-        startCall(data.type || 'audio', data.from, data.fromName);
-      }
-    });
-
-    initApp();
-  </script>
-</body>
-</html>
+    function renderFavoritesCardList(containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const favIds = myProfile.favorites || [];
+      const favUsers = allUsers.filter((u) => favIds.includes(u.clientId));
+      if (!favUsers.length) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:13px; padding:8px;">Seviml
