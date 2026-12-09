@@ -1,484 +1,495 @@
 const express = require('express');
 const http = require('http');
-const { Server } = require('socket.io');
-const cors = require('cors');
-const multer = require('multer');
-const fs = require('fs');
 const path = require('path');
-require('dotenv').config();
+const fs = require('fs');
+const mongoose = require('mongoose');
+const multer = require('multer');
+const { Server } = require('socket.io');
+
+const User = require('./models/User');
+const Message = require('./models/Message');
+const Payment = require('./models/Payment');
+const Banner = require('./models/Banner');
+const AdminMessage = require('./models/AdminMessage');
+const Setting = require('./models/Setting');
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: '*' } });
+const io = new Server(server, { maxHttpBufferSize: 15 * 1024 * 1024 });
 
-app.use(cors());
-app.use(express.json({ limit: '25mb' }));
-app.use(express.urlencoded({ extended: true, limit: '25mb' }));
-app.use(express.static(__dirname));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+const PORT = process.env.PORT || 3000;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://jamshidtursunov334_db_user:Zw0vW7oBBQdGPjQ1@cluster0.k9qlkgt.mongodb.net/uzchat?retryWrites=true&w=majority';
 
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDir),
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname || '') || '.webm';
-    cb(null, Date.now() + '-' + Math.round(Math.random() * 1e6) + ext);
+  destination: (_req, _file, cb) => cb(null, uploadsDir),
+  filename: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || '.webm') || '.webm';
+    cb(null, 'voice_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) + ext);
   }
 });
-const upload = multer({ storage });
+const upload = multer({ storage, limits: { fileSize: 15 * 1024 * 1024 } });
 
-const DB_FILE = path.join(__dirname, 'data.json');
-const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
+app.use(express.json({ limit: '15mb' }));
+app.use(express.urlencoded({ extended: true, limit: '15mb' }));
+app.use('/uploads', express.static(uploadsDir));
+app.use(express.static(path.join(__dirname, 'public')));
 
-const defaultData = {
-  settings: {
-    adminLogin: process.env.ADMIN_LOGIN || 'admin',
-    adminPassword: process.env.ADMIN_PASSWORD || '24001214',
-    cardNumber: '8600 1234 5678 9010',
-    cardHolder: 'ADMIN ISM FAMILIYA',
-    themeColor: '#ec4899',
-    prices: { daily: 5000, weekly: 15000, monthly: 50000 }
-  },
-  banners: [],
-  users: {},
-  messages: [],
-  payments: [],
-  adminMessages: [],
-  stats: { totalRevenue: 0 }
-};
+const socketUserMap = new Map();
 
-function readDB() {
-  if (!fs.existsSync(DB_FILE)) {
-    fs.writeFileSync(DB_FILE, JSON.stringify(defaultData, null, 2));
-    return JSON.parse(JSON.stringify(defaultData));
+async function ensureDefaults() {
+  let setting = await Setting.findOne({ key: 'main' });
+  if (!setting) {
+    setting = await Setting.create({
+      key: 'main',
+      cardNumber: '8600 1234 5678 9010',
+      cardHolder: 'ADMIN ISM FAMILIYA',
+      themeColor: '#ec4899',
+      prices: { daily: 5000, weekly: 15000, monthly: 50000 }
+    });
   }
-  try {
-    const raw = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-    return {
-      settings: {
-        ...defaultData.settings,
-        ...(raw.settings || {}),
-        prices: {
-          ...defaultData.settings.prices,
-          ...((raw.settings && raw.settings.prices) || {})
-        }
+  const bannerCount = await Banner.countDocuments();
+  if (bannerCount === 0) {
+    await Banner.insertMany([
+      {
+        id: 'ban_default_1',
+        title: 'UzChat’ga xush kelibsiz!',
+        subtitle: 'Yangi tanishuvlar, jonli chat va xarita bir joyda.',
+        badge: 'YANGI',
+        image: ''
       },
-      banners: Array.isArray(raw.banners) ? raw.banners : [],
-      users: raw.users || {},
-      messages: Array.isArray(raw.messages) ? raw.messages : [],
-      payments: Array.isArray(raw.payments) ? raw.payments : [],
-      adminMessages: Array.isArray(raw.adminMessages) ? raw.adminMessages : [],
-      stats: { totalRevenue: (raw.stats && Number(raw.stats.totalRevenue)) || 0 }
-    };
-  } catch (e) {
-    return JSON.parse(JSON.stringify(defaultData));
+      {
+        id: 'ban_default_2',
+        title: '5 kunlik bepul obuna',
+        subtitle: 'Barcha chat va tanishuv funksiyalarini bepul sinab ko‘ring.',
+        badge: 'BEPUL 5 KUN',
+        image: ''
+      }
+    ]);
   }
+  return setting;
 }
 
-function writeDB(data) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+async function getOnlineCount() {
+  return await User.countDocuments({ isOnline: true });
 }
 
-const socketToUser = new Map();
-function getOnlineUserIds() {
-  return Array.from(new Set(socketToUser.values()));
-}
+app.post('/api/auth', async (req, res) => {
+  try {
+    const { id, name } = req.body || {};
+    if (!id) return res.status(400).json({ error: 'User ID majburiy' });
 
-io.on('connection', (socket) => {
-  socket.emit('online_count', getOnlineUserIds().length);
-
-  socket.on('user_online', (userId) => {
-    if (!userId) return;
-    socketToUser.set(socket.id, String(userId));
-    io.emit('online_count', getOnlineUserIds().length);
-    io.emit('online_users', getOnlineUserIds());
-  });
-
-  socket.on('send_message', (msg) => {
-    if (!msg || !msg.from || !msg.to || !msg.content) return;
-    const db = readDB();
-    const sender = db.users[String(msg.from)];
-    const now = Date.now();
-    const activeSub = sender && (now < Number(sender.trialEndsAt || 0) || now < Number(sender.subEndsAt || 0));
-    if (!activeSub) {
-      socket.emit('account_locked', { message: '5 kunlik bepul muddat tugagan. Akkaunt bloklangan.' });
-      return;
+    let user = await User.findOne({ id: String(id) });
+    if (!user) {
+      const now = Date.now();
+      user = await User.create({
+        id: String(id),
+        name: name || 'Foydalanuvchi',
+        trialEndsAt: now + 5 * 24 * 60 * 60 * 1000,
+        subEndsAt: 0
+      });
+    } else if (name && (!user.name || user.name === 'Foydalanuvchi')) {
+      user.name = name;
+      await user.save();
     }
 
-    const newMsg = {
-      id: Date.now().toString() + '_' + Math.random().toString(36).slice(2, 7),
-      from: String(msg.from),
-      to: String(msg.to),
-      type: msg.type || 'text',
-      content: msg.content,
-      duration: msg.duration || '',
-      reactions: {},
-      createdAt: new Date().toISOString()
-    };
-    db.messages.push(newMsg);
-    writeDB(db);
-    io.emit('receive_message', newMsg);
-  });
+    const setting = await ensureDefaults();
+    const banners = await Banner.find().sort({ createdAt: -1 });
+    const onlineCount = await getOnlineCount();
 
-  socket.on('react_message', ({ messageId, userId, emoji }) => {
-    if (!messageId || !userId || !emoji) return;
-    const db = readDB();
-    const m = db.messages.find(x => x.id === messageId);
-    if (!m) return;
-    if (!m.reactions || typeof m.reactions !== 'object') m.reactions = {};
-    if (m.reactions[String(userId)] === emoji) {
-      delete m.reactions[String(userId)];
+    res.json({
+      user,
+      banners,
+      settings: setting,
+      onlineCount
+    });
+  } catch (err) {
+    console.error('Auth error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
+});
+
+app.get('/api/users', async (_req, res) => {
+  try {
+    const users = await User.find().sort({ isOnline: -1, lastSeen: -1 });
+    const banners = await Banner.find().sort({ createdAt: -1 });
+    const setting = await Setting.findOne({ key: 'main' });
+    const onlineCount = await getOnlineCount();
+    res.json({
+      users,
+      banners,
+      themeColor: setting ? setting.themeColor : '#ec4899',
+      onlineCount
+    });
+  } catch (err) {
+    console.error('Users error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
+});
+
+app.post('/api/profile', async (req, res) => {
+  try {
+    const { id, name, age, gender, city, hobby, bio, avatar, lat, lng } = req.body || {};
+    if (!id) return res.status(400).json({ error: 'ID majburiy' });
+
+    let user = await User.findOne({ id: String(id) });
+    if (!user) {
+      user = new User({ id: String(id) });
+    }
+
+    if (name !== undefined) user.name = String(name).trim();
+    if (age !== undefined) user.age = String(age).trim();
+    if (gender !== undefined) user.gender = gender === 'male' ? 'male' : 'female';
+    if (city !== undefined) user.city = String(city).trim();
+    if (hobby !== undefined) user.hobby = String(hobby).trim();
+    if (bio !== undefined) user.bio = String(bio).trim();
+    if (avatar !== undefined) user.avatar = avatar;
+    if (typeof lat === 'number' && !Number.isNaN(lat)) user.lat = lat;
+    if (typeof lng === 'number' && !Number.isNaN(lng)) user.lng = lng;
+
+    user.isProfileComplete = Boolean(user.name && user.age && user.hobby && user.avatar);
+    user.lastSeen = new Date();
+    await user.save();
+
+    io.emit('online_users');
+    res.json({ success: true, user });
+  } catch (err) {
+    console.error('Profile error:', err);
+    res.status(500).json({ error: 'Profilni saqlashda xatolik' });
+  }
+});
+
+app.post('/api/favorites/toggle', async (req, res) => {
+  try {
+    const { userId, targetId } = req.body || {};
+    const user = await User.findOne({ id: String(userId) });
+    if (!user) return res.status(404).json({ error: 'Foydalanuvchi topilmadi' });
+
+    const tid = String(targetId);
+    const exists = user.favorites.includes(tid);
+    if (exists) {
+      user.favorites = user.favorites.filter(x => x !== tid);
     } else {
-      m.reactions[String(userId)] = emoji;
+      user.favorites.push(tid);
     }
-    writeDB(db);
-    io.emit('message_updated', m);
-  });
-
-  socket.on('delete_message', ({ messageId }) => {
-    if (!messageId) return;
-    const db = readDB();
-    db.messages = db.messages.filter(x => x.id !== messageId);
-    writeDB(db);
-    io.emit('message_deleted', { messageId });
-  });
-
-  socket.on('call_signal', (data) => {
-    if (!data || !data.to) return;
-    io.emit('call_signal', data);
-  });
-
-  socket.on('disconnect', () => {
-    socketToUser.delete(socket.id);
-    io.emit('online_count', getOnlineUserIds().length);
-    io.emit('online_users', getOnlineUserIds());
-  });
-});
-
-app.post('/api/auth', (req, res) => {
-  const { id, name } = req.body || {};
-  if (!id) return res.status(400).json({ error: 'ID majburiy' });
-  const db = readDB();
-  const uid = String(id);
-  if (!db.users[uid]) {
-    db.users[uid] = {
-      id: uid,
-      name: (name || 'Foydalanuvchi').trim(),
-      age: '',
-      gender: 'female',
-      city: '',
-      hobby: '',
-      bio: '',
-      avatar: '',
-      lat: 41.0011 + (Math.random() - 0.5) * 0.015,
-      lng: 71.6683 + (Math.random() - 0.5) * 0.015,
-      favorites: [],
-      isProfileComplete: false,
-      trialEndsAt: Date.now() + FIVE_DAYS_MS,
-      subEndsAt: 0,
-      createdAt: new Date().toISOString()
-    };
-    writeDB(db);
+    await user.save();
+    res.json({ success: true, favorites: user.favorites });
+  } catch (err) {
+    console.error('Favorites error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-  const u = db.users[uid];
-  if (!Array.isArray(u.favorites)) u.favorites = [];
-  u.isProfileComplete = Boolean(u.name && u.age && u.hobby && u.avatar);
-  writeDB(db);
-
-  res.json({
-    user: u,
-    banners: db.banners,
-    settings: {
-      cardNumber: db.settings.cardNumber,
-      cardHolder: db.settings.cardHolder,
-      themeColor: db.settings.themeColor || '#ec4899',
-      prices: db.settings.prices
-    },
-    onlineCount: getOnlineUserIds().length
-  });
 });
 
-app.post('/api/profile', (req, res) => {
-  const { id, name, age, gender, city, hobby, bio, avatar, lat, lng } = req.body || {};
-  const db = readDB();
-  const uid = String(id || '');
-  if (!uid) return res.status(400).json({ error: 'User ID yo‘q' });
-
-  if (!db.users[uid]) {
-    db.users[uid] = {
-      id: uid,
-      name: 'Foydalanuvchi',
-      age: '',
-      gender: 'female',
-      city: '',
-      hobby: '',
-      bio: '',
-      avatar: '',
-      lat: 41.0011,
-      lng: 71.6683,
-      favorites: [],
-      isProfileComplete: false,
-      trialEndsAt: Date.now() + FIVE_DAYS_MS,
-      subEndsAt: 0,
-      createdAt: new Date().toISOString()
-    };
+app.get('/api/messages/:userId', async (req, res) => {
+  try {
+    const uid = String(req.params.userId);
+    const messages = await Message.find({
+      $or: [{ from: uid }, { to: uid }]
+    }).sort({ createdAt: 1 });
+    res.json({ messages });
+  } catch (err) {
+    console.error('Messages fetch error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-
-  const u = db.users[uid];
-  if (name !== undefined) u.name = String(name).trim();
-  if (age !== undefined) u.age = String(age).trim();
-  if (gender !== undefined) u.gender = ['male', 'female'].includes(gender) ? gender : 'female';
-  if (city !== undefined) u.city = String(city).trim();
-  if (hobby !== undefined) u.hobby = String(hobby).trim();
-  if (bio !== undefined) u.bio = String(bio).trim();
-  if (avatar !== undefined) u.avatar = String(avatar).trim();
-  if (typeof lat === 'number' && !Number.isNaN(lat)) u.lat = lat;
-  if (typeof lng === 'number' && !Number.isNaN(lng)) u.lng = lng;
-  if (!Array.isArray(u.favorites)) u.favorites = [];
-
-  u.isProfileComplete = Boolean(u.name && u.age && u.hobby && u.avatar);
-  writeDB(db);
-  res.json({ success: true, user: u });
-});
-
-app.post('/api/favorites/toggle', (req, res) => {
-  const { userId, targetId } = req.body || {};
-  const db = readDB();
-  const uid = String(userId || '');
-  const tid = String(targetId || '');
-  if (!db.users[uid] || !tid) return res.status(400).json({ error: 'Ma’lumot xato' });
-
-  const u = db.users[uid];
-  if (!Array.isArray(u.favorites)) u.favorites = [];
-  const idx = u.favorites.indexOf(tid);
-  let added = false;
-  if (idx === -1) {
-    u.favorites.push(tid);
-    added = true;
-  } else {
-    u.favorites.splice(idx, 1);
-    added = false;
-  }
-  writeDB(db);
-  res.json({ success: true, added, favorites: u.favorites });
-});
-
-app.get('/api/users', (req, res) => {
-  const db = readDB();
-  const onlineIds = getOnlineUserIds();
-  const users = Object.values(db.users).map(u => ({
-    ...u,
-    gender: u.gender || 'female',
-    favorites: Array.isArray(u.favorites) ? u.favorites : [],
-    isProfileComplete: Boolean(u.name && u.age && u.hobby && u.avatar),
-    isOnline: onlineIds.includes(String(u.id)) || Boolean(u.isDemo)
-  }));
-  res.json({
-    users,
-    banners: db.banners,
-    themeColor: db.settings.themeColor || '#ec4899',
-    onlineCount: Math.max(onlineIds.length, 1)
-  });
-});
-
-app.get('/api/messages/:userId', (req, res) => {
-  const db = readDB();
-  const uid = String(req.params.userId);
-  const messages = db.messages.filter(m => String(m.from) === uid || String(m.to) === uid);
-  res.json({ messages });
 });
 
 app.post('/api/upload', upload.single('file'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Fayl yuklanmadi' });
-  res.json({ url: `/uploads/${req.file.filename}` });
+  res.json({ url: '/uploads/' + req.file.filename });
 });
 
-app.post('/api/admin-messages', (req, res) => {
-  const { userId, message } = req.body || {};
-  if (!userId || !message || !String(message).trim()) {
-    return res.status(400).json({ error: 'Xabar matnini kiriting!' });
+app.post('/api/admin-messages', async (req, res) => {
+  try {
+    const { userId, message } = req.body || {};
+    if (!userId || !message) return res.status(400).json({ error: 'Ma’lumot to‘liq emas' });
+
+    const user = await User.findOne({ id: String(userId) });
+    const doc = await AdminMessage.create({
+      id: 'amsg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      userId: String(userId),
+      userName: user ? user.name : 'Foydalanuvchi',
+      message: String(message).trim()
+    });
+    res.json({ success: true, message: doc });
+  } catch (err) {
+    console.error('Admin message error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-  const db = readDB();
-  const uid = String(userId);
-  const user = db.users[uid];
-  const item = {
-    id: Date.now().toString() + '_' + Math.random().toString(36).slice(2, 6),
-    userId: uid,
-    userName: user ? user.name : 'Foydalanuvchi',
-    userAvatar: user ? user.avatar : '',
-    message: String(message).trim(),
-    createdAt: new Date().toISOString()
-  };
-  db.adminMessages.unshift(item);
-  writeDB(db);
-  res.json({ success: true, item });
 });
 
-app.post('/api/payments', (req, res) => {
-  const { userId, plan, amount, screenshot, note } = req.body || {};
-  if (!userId || !screenshot) {
-    return res.status(400).json({ error: 'To‘lov cheki skrinshotini yuklang!' });
+app.post('/api/payments', async (req, res) => {
+  try {
+    const { userId, plan, amount, screenshot, note } = req.body || {};
+    if (!userId || !screenshot) return res.status(400).json({ error: 'Chek skrinshoti majburiy' });
+
+    const user = await User.findOne({ id: String(userId) });
+    const payment = await Payment.create({
+      id: 'pay_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      userId: String(userId),
+      userName: user ? user.name : 'Foydalanuvchi',
+      userAvatar: user ? user.avatar : '',
+      plan: plan || 'monthly',
+      amount: Number(amount) || 50000,
+      screenshot,
+      note: note || '',
+      status: 'pending'
+    });
+
+    io.emit('payments_updated');
+    res.json({ success: true, payment });
+  } catch (err) {
+    console.error('Payment create error:', err);
+    res.status(500).json({ error: 'To‘lovni yuborishda xatolik' });
   }
-  const db = readDB();
-  const uid = String(userId);
-  const user = db.users[uid];
-  const validPlan = ['daily', 'weekly', 'monthly'].includes(plan) ? plan : 'monthly';
-  const planAmount = Number(amount) || db.settings.prices[validPlan] || 50000;
-
-  const payment = {
-    id: Date.now().toString() + '_' + Math.random().toString(36).slice(2, 6),
-    userId: uid,
-    userName: (user && user.name) || 'Foydalanuvchi',
-    userAvatar: (user && user.avatar) || '',
-    plan: validPlan,
-    amount: planAmount,
-    screenshot: String(screenshot),
-    note: String(note || '').trim(),
-    status: 'pending',
-    createdAt: new Date().toISOString()
-  };
-  if (!Array.isArray(db.payments)) db.payments = [];
-  db.payments.unshift(payment);
-  writeDB(db);
-  io.emit('payments_updated', db.payments);
-  res.json({ success: true, payment });
 });
 
-app.get('/api/payments/user/:userId', (req, res) => {
-  const db = readDB();
-  const uid = String(req.params.userId);
-  const list = Array.isArray(db.payments) ? db.payments.filter(p => String(p.userId) === uid) : [];
-  res.json({ payments: list });
+app.get('/api/payments/user/:userId', async (req, res) => {
+  try {
+    const payments = await Payment.find({ userId: String(req.params.userId) }).sort({ createdAt: -1 });
+    res.json({ payments });
+  } catch (err) {
+    console.error('User payments error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
 });
 
-// ================= ADMIN API =================
 app.post('/api/admin/login', (req, res) => {
   const { login, password } = req.body || {};
-  const db = readDB();
-  const validLogin = String(db.settings.adminLogin || 'admin').trim();
-  const validPass = String(db.settings.adminPassword || '24001214').trim();
-  if (String(login || '').trim() === validLogin && String(password || '').trim() === validPass) {
+  const validLogin = process.env.ADMIN_LOGIN || 'admin';
+  const validPass = process.env.ADMIN_PASS || 'admin123';
+  if (login === validLogin && password === validPass) {
     return res.json({ success: true });
   }
   return res.status(401).json({ success: false, message: 'Login yoki parol noto‘g‘ri!' });
 });
 
-app.get('/api/admin/dashboard', (req, res) => {
-  const db = readDB();
-  const chatPairs = new Set(
-    db.messages.map(m => [String(m.from), String(m.to)].sort().join('__'))
-  );
-  res.json({
-    onlineCount: getOnlineUserIds().length,
-    totalUsers: Object.keys(db.users).length,
-    totalChats: chatPairs.size,
-    totalMessages: db.messages.length,
-    totalRevenue: db.stats.totalRevenue || 0,
-    payments: Array.isArray(db.payments) ? db.payments : [],
-    banners: db.banners,
-    adminMessages: db.adminMessages,
-    settings: {
-      cardNumber: db.settings.cardNumber,
-      cardHolder: db.settings.cardHolder,
-      themeColor: db.settings.themeColor || '#ec4899',
-      prices: db.settings.prices
-    },
-    users: Object.values(db.users)
-  });
-});
+app.get('/api/admin/dashboard', async (_req, res) => {
+  try {
+    const users = await User.find().sort({ createdAt: -1 });
+    const payments = await Payment.find().sort({ createdAt: -1 });
+    const banners = await Banner.find().sort({ createdAt: -1 });
+    const adminMessages = await AdminMessage.find().sort({ createdAt: -1 });
+    const settings = await ensureDefaults();
+    const onlineCount = await getOnlineCount();
 
-app.post('/api/admin/settings', (req, res) => {
-  const { cardNumber, cardHolder, themeColor, daily, weekly, monthly } = req.body || {};
-  const db = readDB();
-  if (cardNumber !== undefined) db.settings.cardNumber = String(cardNumber).trim();
-  if (cardHolder !== undefined) db.settings.cardHolder = String(cardHolder).trim();
-  if (themeColor !== undefined) db.settings.themeColor = String(themeColor).trim();
-  if (daily !== undefined && Number(daily) > 0) db.settings.prices.daily = Number(daily);
-  if (weekly !== undefined && Number(weekly) > 0) db.settings.prices.weekly = Number(weekly);
-  if (monthly !== undefined && Number(monthly) > 0) db.settings.prices.monthly = Number(monthly);
-  writeDB(db);
-  io.emit('theme_updated', db.settings.themeColor);
-  res.json({ success: true, settings: db.settings });
-});
+    const totalChats = await Message.countDocuments();
+    const totalRevenue = payments
+      .filter(p => p.status === 'approved')
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
-app.post('/api/admin/banners', (req, res) => {
-  const { title, subtitle, badge, image } = req.body || {};
-  if (!title || !String(title).trim()) {
-    return res.status(400).json({ error: 'Banner sarlavhasi kerak' });
+    res.json({
+      onlineCount,
+      totalUsers: users.length,
+      totalChats,
+      totalRevenue,
+      settings,
+      payments,
+      banners,
+      adminMessages,
+      users
+    });
+  } catch (err) {
+    console.error('Admin dashboard error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-  const db = readDB();
-  const b = {
-    id: 'b_' + Date.now().toString(36),
-    title: String(title).trim(),
-    subtitle: String(subtitle || '').trim(),
-    badge: String(badge || 'AKSIYA').trim(),
-    image: String(image || '').trim()
-  };
-  db.banners.unshift(b);
-  writeDB(db);
-  io.emit('banners_updated', db.banners);
-  res.json({ success: true, banners: db.banners });
 });
 
-app.delete('/api/admin/banners/:id', (req, res) => {
-  const db = readDB();
-  db.banners = db.banners.filter(b => b.id !== req.params.id);
-  writeDB(db);
-  io.emit('banners_updated', db.banners);
-  res.json({ success: true, banners: db.banners });
-});
+app.post('/api/admin/payments/:id/approve', async (req, res) => {
+  try {
+    const payment = await Payment.findOne({ id: String(req.params.id) });
+    if (!payment) return res.status(404).json({ error: 'To‘lov topilmadi' });
 
-app.post('/api/admin/payments/:id/approve', (req, res) => {
-  const db = readDB();
-  const payment = db.payments.find(p => p.id === req.params.id);
-  if (!payment) return res.status(404).json({ error: 'To‘lov topilmadi' });
-  if (payment.status === 'approved') return res.json({ success: true });
+    payment.status = 'approved';
+    await payment.save();
 
-  payment.status = 'approved';
-  db.stats.totalRevenue = (Number(db.stats.totalRevenue) || 0) + Number(payment.amount || 0);
+    const daysMap = { daily: 1, weekly: 7, monthly: 30 };
+    const days = daysMap[payment.plan] || 30;
+    const addMs = days * 24 * 60 * 60 * 1000;
 
-  const user = db.users[payment.userId];
-  if (user) {
-    const days = payment.plan === 'daily' ? 1 : payment.plan === 'weekly' ? 7 : 30;
-    const base = Math.max(Date.now(), Number(user.subEndsAt || 0), Number(user.trialEndsAt || 0));
-    user.subEndsAt = base + days * 24 * 60 * 60 * 1000;
+    const user = await User.findOne({ id: String(payment.userId) });
+    if (user) {
+      const baseTime = Math.max(Date.now(), Number(user.subEndsAt || 0));
+      user.subEndsAt = baseTime + addMs;
+      await user.save();
+    }
+
+    io.emit('payments_updated');
+    res.json({ success: true, payment });
+  } catch (err) {
+    console.error('Approve payment error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-  writeDB(db);
-  io.emit('payments_updated', db.payments);
-  res.json({ success: true });
 });
 
-app.post('/api/admin/payments/:id/reject', (req, res) => {
-  const db = readDB();
-  const payment = db.payments.find(p => p.id === req.params.id);
-  if (!payment) return res.status(404).json({ error: 'To‘lov topilmadi' });
-  payment.status = 'rejected';
-  writeDB(db);
-  io.emit('payments_updated', db.payments);
-  res.json({ success: true });
-});
+app.post('/api/admin/banners', async (req, res) => {
+  try {
+    const { title, subtitle, badge, image } = req.body || {};
+    if (!title) return res.status(400).json({ error: 'Sarlavha majburiy' });
 
-app.delete('/api/admin/users/:id', (req, res) => {
-  const db = readDB();
-  const targetId = String(req.params.id || '');
-  if (!db.users[targetId]) {
-    return res.status(404).json({ error: 'Foydalanuvchi topilmadi' });
+    await Banner.create({
+      id: 'ban_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      title: String(title).trim(),
+      subtitle: String(subtitle || '').trim(),
+      badge: String(badge || 'AKSIYA').trim(),
+      image: image || ''
+    });
+
+    const banners = await Banner.find().sort({ createdAt: -1 });
+    io.emit('banners_updated', banners);
+    res.json({ success: true, banners });
+  } catch (err) {
+    console.error('Add banner error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
   }
-  delete db.users[targetId];
-  db.messages = db.messages.filter(m => String(m.from) !== targetId && String(m.to) !== targetId);
-  Object.values(db.users).forEach(u => {
-    if (Array.isArray(u.favorites)) {
-      u.favorites = u.favorites.filter(fid => String(fid) !== targetId);
+});
+
+app.delete('/api/admin/banners/:id', async (req, res) => {
+  try {
+    await Banner.deleteOne({ id: String(req.params.id) });
+    const banners = await Banner.find().sort({ createdAt: -1 });
+    io.emit('banners_updated', banners);
+    res.json({ success: true, banners });
+  } catch (err) {
+    console.error('Delete banner error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
+});
+
+app.delete('/api/admin/users/:id', async (req, res) => {
+  try {
+    const uid = String(req.params.id);
+    await User.deleteOne({ id: uid });
+    await Message.deleteMany({ $or: [{ from: uid }, { to: uid }] });
+    io.emit('online_users');
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Delete user error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
+});
+
+app.post('/api/admin/settings', async (req, res) => {
+  try {
+    const { cardNumber, cardHolder, themeColor } = req.body || {};
+    const setting = await ensureDefaults();
+    if (cardNumber !== undefined) setting.cardNumber = String(cardNumber).trim();
+    if (cardHolder !== undefined) setting.cardHolder = String(cardHolder).trim();
+    if (themeColor !== undefined) setting.themeColor = String(themeColor).trim();
+    await setting.save();
+
+    io.emit('theme_updated', setting.themeColor);
+    res.json({ success: true, settings: setting });
+  } catch (err) {
+    console.error('Settings error:', err);
+    res.status(500).json({ error: 'Server xatoligi' });
+  }
+});
+
+io.on('connection', (socket) => {
+  socket.on('user_online', async (userId) => {
+    if (!userId) return;
+    const uid = String(userId);
+    socketUserMap.set(socket.id, uid);
+    try {
+      await User.findOneAndUpdate(
+        { id: uid },
+        { $set: { isOnline: true, lastSeen: new Date() } },
+        { upsert: true, new: true }
+      );
+      const count = await getOnlineCount();
+      io.emit('online_count', count);
+      io.emit('online_users');
+    } catch (err) {
+      console.error('user_online error:', err);
     }
   });
-  writeDB(db);
-  io.emit('online_users', getOnlineUserIds());
-  res.json({ success: true });
+
+  socket.on('send_message', async (data) => {
+    try {
+      const { from, to, type, content, duration } = data || {};
+      if (!from || !to || !content) return;
+
+      const msg = await Message.create({
+        id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        from: String(from),
+        to: String(to),
+        type: type || 'text',
+        content,
+        duration: duration || '',
+        reactions: {}
+      });
+
+      io.emit('receive_message', msg);
+    } catch (err) {
+      console.error('send_message error:', err);
+    }
+  });
+
+  socket.on('react_message', async ({ messageId, userId, emoji }) => {
+    try {
+      const msg = await Message.findOne({ id: String(messageId) });
+      if (!msg) return;
+      const rx = { ...(msg.reactions || {}) };
+      if (rx[String(userId)] === emoji) {
+        delete rx[String(userId)];
+      } else {
+        rx[String(userId)] = emoji;
+      }
+      msg.reactions = rx;
+      msg.markModified('reactions');
+      await msg.save();
+      io.emit('message_updated', msg);
+    } catch (err) {
+      console.error('react_message error:', err);
+    }
+  });
+
+  socket.on('delete_message', async ({ messageId }) => {
+    try {
+      await Message.deleteOne({ id: String(messageId) });
+      io.emit('message_deleted', { messageId: String(messageId) });
+    } catch (err) {
+      console.error('delete_message error:', err);
+    }
+  });
+
+  socket.on('call_signal', (data) => {
+    io.emit('call_signal', data);
+  });
+
+  socket.on('disconnect', async () => {
+    const uid = socketUserMap.get(socket.id);
+    socketUserMap.delete(socket.id);
+    if (!uid) return;
+
+    const stillConnected = Array.from(socketUserMap.values()).includes(uid);
+    if (!stillConnected) {
+      try {
+        await User.findOneAndUpdate(
+          { id: uid },
+          { $set: { isOnline: false, lastSeen: new Date() } }
+        );
+        const count = await getOnlineCount();
+        io.emit('online_count', count);
+        io.emit('online_users');
+      } catch (err) {
+        console.error('disconnect error:', err);
+      }
+    }
+  });
 });
 
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-  console.log('UzChat Tanishuv Mini App v7 ishga tushdi:', PORT);
-});
+mongoose.connect(MONGODB_URI)
+  .then(async () => {
+    console.log('MongoDB ulandi!');
+    await ensureDefaults();
+    server.listen(PORT, () => {
+      console.log(`UzChat server http://localhost:${PORT} da ishlamoqda`);
+    });
+  })
+  .catch((err) => {
+    console.error('MongoDB ulanish xatoligi:', err);
+    process.exit(1);
+  });
