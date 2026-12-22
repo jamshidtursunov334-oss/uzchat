@@ -6,19 +6,24 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const { Server } = require('socket.io');
 
-const User = require('./models/User');
-const Message = require('./models/Message');
-const Payment = require('./models/Payment');
-const Banner = require('./models/Banner');
-const AdminMessage = require('./models/AdminMessage');
-const Setting = require('./models/Setting');
+const User = require('./models/User.js');
+const Message = require('./models/Message.js');
+const Payment = require('./models/Payment.js');
+const Banner = require('./models/Banner.js');
+const AdminMessage = require('./models/AdminMessage.js');
+const Setting = require('./models/Setting.js');
+
+if (!MONGODB_URI) {
+  console.error('MONGODB_URI is missing. Add it in Render > Environment.');
+  process.exit(1);
+}
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { maxHttpBufferSize: 15 * 1024 * 1024 });
 
 const PORT = process.env.PORT || 3000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://jamshidtursunov334_db_user:Zw0vW7oBBQdGPjQ1@cluster0.k9qlkgt.mongodb.net/uzchat?retryWrites=true&w=majority';
+const MONGODB_URI = process.env.MONGODB_URI;
 
 const uploadsDir = path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });

@@ -1,0 +1,12 @@
+UZCHAT — GITHUB/RENDER DEPLOY
+
+1) ZIP ichidagi fayllarni GitHub repository main branchning ENG ASOSIY (root) joyiga chiqaring.
+   server.js, package.json va models/ papkasi bir darajada turishi shart.
+2) models/ ichida User.js, Message.js, Payment.js, Banner.js, AdminMessage.js, Setting.js bo'lishi kerak.
+3) Render Environment ichida MONGODB_URI nomli secret variable bo'lishi shart.
+   Value: MongoDB Atlas'dagi yangi connection string. Eski oshkor bo'lgan parolni almashtiring.
+4) Build Command: npm install
+   Start Command: npm start
+5) Deploy latest commit.
+
+Eslatma: bu ZIP node_modules va shaxsiy uploads fayllarini o'z ichiga olmaydi.
