@@ -37,7 +37,29 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 app.use('/uploads', express.static(uploadsDir));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Optional TURN relay: configure these in Render environment variables for stronger NAT compatibility.
+app.get('/api/rtc-config', (_req, res) => {
+  const iceServers = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }];
+  if (process.env.TURN_URL && process.env.TURN_USERNAME && process.env.TURN_CREDENTIAL) {
+    iceServers.push({ urls: process.env.TURN_URL.split(',').map(x => x.trim()), username: process.env.TURN_USERNAME, credential: process.env.TURN_CREDENTIAL });
+  }
+  res.json({ iceServers });
+});
+
 const socketUserMap = new Map();
+const rouletteQueue = new Map();
+const roulettePairs = new Map();
+
+function removeFromRoulette(socketId, notifyPeer = false) {
+  rouletteQueue.delete(socketId);
+  const peerId = roulettePairs.get(socketId);
+  if (peerId) {
+    roulettePairs.delete(socketId);
+    roulettePairs.delete(peerId);
+    if (notifyPeer) io.to(peerId).emit('roulette:peer-left');
+  }
+  return peerId;
+}
 
 async function ensureDefaults() {
   let setting = await Setting.findOne({ key: 'main' });
@@ -456,10 +478,62 @@ io.on('connection', (socket) => {
   });
 
   socket.on('call_signal', (data) => {
-    io.emit('call_signal', data);
+    if (!data || !data.to) return;
+    const targetSocket = Array.from(socketUserMap.entries()).find(([, uid]) => uid === String(data.to));
+    if (targetSocket) io.to(targetSocket[0]).emit('call_signal', { ...data, fromSocketId: socket.id });
+  });
+
+  // Random video matching: users are separated into under-18/adult cohorts.
+  // The bot should verify age before opening the Mini App and keep the profile age accurate.
+  socket.on('roulette:join', async ({ userId, province }) => {
+    const uid = String(userId || socketUserMap.get(socket.id) || '');
+    if (!uid || uid !== socketUserMap.get(socket.id)) return;
+    try {
+      const user = await User.findOne({ id: uid }).select('name age');
+      const age = Number(user && user.age);
+      if (!Number.isFinite(age) || age < 13 || age > 99) {
+        socket.emit('roulette:error', 'Videochat uchun profilingizdagi yoshingizni bot orqali tasdiqlang.');
+        return;
+      }
+      const ageGroup = age < 18 ? 'under18' : 'adult';
+      removeFromRoulette(socket.id, false);
+      const wantedProvince = String(province || 'all');
+      let match = null;
+      for (const [queuedId, queued] of rouletteQueue.entries()) {
+        if (queuedId === socket.id || queued.ageGroup !== ageGroup) continue;
+        if (queued.province !== 'all' && wantedProvince !== 'all' && queued.province !== wantedProvince) continue;
+        match = [queuedId, queued];
+        break;
+      }
+      if (!match) {
+        rouletteQueue.set(socket.id, { userId: uid, name: (user && user.name) || 'Foydalanuvchi', province: wantedProvince, ageGroup });
+        socket.emit('roulette:waiting');
+        return;
+      }
+      const [peerId, peer] = match;
+      rouletteQueue.delete(peerId);
+      roulettePairs.set(socket.id, peerId);
+      roulettePairs.set(peerId, socket.id);
+      socket.emit('roulette:matched', { peerId, peerName: peer.name, initiator: true });
+      io.to(peerId).emit('roulette:matched', { peerId: socket.id, peerName: (user && user.name) || 'Foydalanuvchi', initiator: false });
+    } catch (err) {
+      console.error('roulette join error:', err);
+      socket.emit('roulette:error', 'Ulanishda xatolik. Qayta urinib ko‘ring.');
+    }
+  });
+
+  socket.on('roulette:leave', () => { removeFromRoulette(socket.id, true); });
+  socket.on('roulette:skip', ({ peerId } = {}) => {
+    const actualPeer = roulettePairs.get(socket.id);
+    if (actualPeer && (!peerId || peerId === actualPeer)) removeFromRoulette(socket.id, true);
+  });
+  socket.on('rtc:signal', ({ to, signal } = {}) => {
+    if (!to || !signal || roulettePairs.get(socket.id) !== to) return;
+    io.to(to).emit('rtc:signal', { from: socket.id, signal });
   });
 
   socket.on('disconnect', async () => {
+    removeFromRoulette(socket.id, true);
     const uid = socketUserMap.get(socket.id);
     socketUserMap.delete(socket.id);
     if (!uid) return;
